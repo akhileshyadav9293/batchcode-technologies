@@ -15,6 +15,15 @@ npm run dev
 
 Open http://localhost:3000.
 
+## Preview a production build
+
+```bash
+npm run build
+npm run preview
+```
+
+Open http://localhost:3000. The preview command serves the production build and must be run after `npm run build`.
+
 ## Before publishing
 1. Replace the demo portfolio cards with real projects and screenshots.
 2. Update the WhatsApp number in `src/data/siteData.ts`.
