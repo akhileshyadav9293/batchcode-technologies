@@ -1,5 +1,6 @@
 import PageIntro from "@/components/sections/PageIntro";
 import Contact from "@/components/sections/Contact";
+import ContactForm from "@/components/sections/ContactForm";
 
 export default function ContactPage() {
   return (
