@@ -18,7 +18,7 @@ export default function Portfolio() {
           {projects.map((project, index) => (
             <article key={project.title} className="project-card group">
               <div className={`relative flex aspect-[1.18/1] flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-br ${project.color} p-5`}>
-                <div className="absolute inset-0 opacity-30" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px)", backgroundSize: "28px 28px" }} />
+                <div className="absolute inset-0 opacity-30" style={{ backgroundImage: "linear-gradient(rgba(var(--brand-rgb-white),.08) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--brand-rgb-white),.08) 1px, transparent 1px)", backgroundSize: "28px 28px" }} />
                 <div className="relative flex items-center justify-between">
                   <span className="rounded-full border border-white/20 bg-black/10 px-3 py-1 text-[9px] font-bold tracking-[0.16em] text-white/80">{project.category}</span>
                   <span className="text-xs text-white/60">0{index + 1}</span>

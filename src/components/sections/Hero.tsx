@@ -1,9 +1,6 @@
 import { ArrowDown, ArrowUpRight, CheckCircle2, Code2, Layers3 } from "lucide-react";
-import { siteData } from "@/data/siteData";
 
 export default function Hero() {
-  const whatsapp = `https://wa.me/${siteData.whatsappNumber}?text=${encodeURIComponent(siteData.whatsappMessage)}`;
-
   return (
     <section className="hero-grid relative overflow-hidden pb-24 pt-36 sm:pt-44 lg:pb-32 lg:pt-48">
       <div className="hero-glow hero-glow-one" />
@@ -22,7 +19,7 @@ export default function Hero() {
             BatchCode Technologies designs and builds fast websites, online stores and custom software that help businesses work smarter and grow.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <a href={whatsapp} target="_blank" rel="noreferrer" className="button-primary">
+            <a href="/contact" className="button-primary">
               Start a project <ArrowUpRight size={18} />
             </a>
             <a href="/work" className="button-secondary">
