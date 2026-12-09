@@ -76,7 +76,9 @@ export default function ContactForm() {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch("/", {
+      // Post to the static skeleton file: in Next.js on Netlify, requests to "/"
+      // are handled by the Next.js server and never reach Netlify Forms.
+      const response = await fetch("/__forms.html", {
         method: "POST",
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
@@ -140,30 +142,17 @@ export default function ContactForm() {
       </div>
 
       <form
-        name="project-enquiry"
-        method="POST"
-        data-netlify="true"
-        netlify-honeypot="bot-field"
-        hidden
-      >
-        <input type="hidden" name="form-name" value="project-enquiry" />
-        <input type="text" name="name" />
-        <input type="email" name="email" />
-        <input type="tel" name="phone" />
-        <input type="text" name="service" />
-        <input type="text" name="budget" />
-        <input type="text" name="timeline" />
-        <textarea name="details" />
-        <input type="text" name="bot-field" />
-      </form>
-
-      <form
         className="mt-7 space-y-5"
         name="project-enquiry"
         method="POST"
         onSubmit={handleSubmit}
       >
         <input type="hidden" name="form-name" value="project-enquiry" />
+        <input
+          type="hidden"
+          name="subject"
+          value={`New project enquiry from ${details.name.trim() || "website visitor"}`}
+        />
         <div className="hidden" aria-hidden="true">
           <label>
             Don&apos;t fill this out if you&apos;re human:
