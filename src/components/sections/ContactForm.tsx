@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { MessageCircle } from "lucide-react";
+import { MessageCircle, Send } from "lucide-react";
 import Popup from "@/components/ui/Popup";
 import { siteData } from "@/data/siteData";
 
@@ -32,14 +32,13 @@ export default function ContactForm() {
   const [details, setDetails] = useState(initialDetails);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [whatsappUrl, setWhatsappUrl] = useState("");
-  const [isWhatsAppPopupBlocked, setIsWhatsAppPopupBlocked] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submissionError, setSubmissionError] = useState("");
 
   const updateField = (field: keyof ContactDetails, value: string) => {
     setDetails((current) => ({ ...current, [field]: value }));
     setIsPopupOpen(false);
-    setIsWhatsAppPopupBlocked(false);
+    setWhatsappUrl("");
     setSubmissionError("");
   };
 
@@ -73,15 +72,6 @@ export default function ContactForm() {
       `Preferred start: ${details.timeline || "Not provided"}`,
       `Project details: ${details.details.trim()}`,
     ].join("\n");
-    const url = `https://wa.me/${siteData.whatsappNumber}?text=${encodeURIComponent(message)}`;
-    const whatsappWindow = window.open(url, "_blank");
-
-    if (whatsappWindow) {
-      whatsappWindow.opener = null;
-    }
-
-    setWhatsappUrl(url);
-    setIsWhatsAppPopupBlocked(!whatsappWindow);
     setSubmissionError("");
     setIsSubmitting(true);
 
@@ -98,12 +88,15 @@ export default function ContactForm() {
         throw new Error(`Netlify Forms responded with status ${response.status}.`);
       }
 
+      setWhatsappUrl(
+        `https://wa.me/${siteData.whatsappNumber}?text=${encodeURIComponent(message)}`,
+      );
       setDetails(initialDetails);
       setIsPopupOpen(true);
     } catch (error) {
       console.error("Netlify form submission failed.", error);
       setSubmissionError(
-        "We couldn't submit your enquiry. Please try again; your form details are still here.",
+        "We couldn't submit your enquiry to Netlify. If you're testing locally, use Netlify Dev or submit from the deployed site. Your details are still here.",
       );
     } finally {
       setIsSubmitting(false);
@@ -312,11 +305,11 @@ export default function ContactForm() {
 
         <div className="flex flex-col gap-4 pt-1 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs leading-5 text-slate-500">
-            We&apos;ll send your enquiry securely and open a WhatsApp draft for you.
+            Your enquiry will be sent securely. You can also continue on WhatsApp.
           </p>
           <button className="button-primary shrink-0" type="submit" disabled={isSubmitting}>
             {isSubmitting ? "Sending enquiry..." : "Send enquiry"}
-            <MessageCircle size={16} />
+            <Send size={16} />
           </button>
         </div>
         {submissionError && (
@@ -348,14 +341,14 @@ export default function ContactForm() {
         }
       >
         <div className="flex flex-col justify-center gap-3 sm:flex-row">
-          {isWhatsAppPopupBlocked && whatsappUrl && (
+          {whatsappUrl && (
             <a
               className="button-secondary"
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
             >
-              Open WhatsApp <MessageCircle size={16} />
+              Continue on WhatsApp <MessageCircle size={16} />
             </a>
           )}
           <button
