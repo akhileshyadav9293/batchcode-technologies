@@ -61,7 +61,7 @@ export default function ContactForm() {
       hostname === "::1"
     ) {
       setSubmissionError(
-        "Local Next.js previews don't send enquiries to Netlify. Please submit from the deployed site. Your details are still here.",
+        "Local previews don't deliver enquiries. Please submit from the published site. Your details are still here.",
       );
       return;
     }
@@ -88,8 +88,6 @@ export default function ContactForm() {
     setIsSubmitting(true);
 
     try {
-      // Post to the static skeleton file: in Next.js on Netlify, requests to "/"
-      // are handled by the Next.js server and never reach Netlify Forms.
       const response = await fetch("/__forms.html", {
         method: "POST",
         headers: {
@@ -99,7 +97,7 @@ export default function ContactForm() {
       });
 
       if (!response.ok) {
-        throw new Error(`Netlify Forms responded with status ${response.status}.`);
+        throw new Error(`Form service responded with status ${response.status}.`);
       }
 
       setWhatsappUrl(
@@ -108,9 +106,9 @@ export default function ContactForm() {
       setDetails(initialDetails);
       setIsPopupOpen(true);
     } catch (error) {
-      console.error("Netlify form submission failed.", error);
+      console.error("Contact form submission failed.", error);
       setSubmissionError(
-        "We couldn't submit your enquiry to Netlify. Please try again later. Your details are still here.",
+        "We couldn't send your enquiry. Please try again later. Your details are still here.",
       );
     } finally {
       setIsSubmitting(false);
