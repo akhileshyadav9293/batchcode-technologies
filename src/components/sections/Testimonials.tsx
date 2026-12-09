@@ -12,30 +12,48 @@ import SectionHeading from "@/components/sections/SectionHeading";
 import ClientBrandMarquee from "@/components/ui/ClientBrandMarquee";
 import TestimonialCard from "@/components/ui/TestimonialCard";
 
-const testimonialPlaceholders = [
+const sampleTestimonials = [
   {
     projectType: "Website project",
-    quote: "Approved feedback from a website client will appear here.",
+    authorName: "Aanya Mehta",
+    authorRole: "Founder, LumaLearn",
+    quote:
+      "The team turned our early ideas into a clear, welcoming website. The whole process felt thoughtful, collaborative, and easy to follow.",
   },
   {
     projectType: "E-commerce project",
-    quote: "Approved feedback from an e-commerce client will appear here.",
+    authorName: "Rohan Sethi",
+    authorRole: "Co-founder, NimbleCart",
+    quote:
+      "Our store feels much easier to explore, and the checkout journey is simple from start to finish. The details really made a difference.",
   },
   {
-    projectType: "Software project",
-    quote: "Approved feedback from a software client will appear here.",
+    projectType: "Healthcare website",
+    authorName: "Ira Kapoor",
+    authorRole: "Director, Careloop",
+    quote:
+      "We needed a calm, clear way to explain our services. The new experience feels reassuring and works beautifully on mobile.",
   },
   {
     projectType: "Landing page",
-    quote: "Approved feedback from a landing-page client will appear here.",
+    authorName: "Dev Malhotra",
+    authorRole: "Owner, Morrow & Moss",
+    quote:
+      "The page tells our story without feeling crowded. We especially appreciate how the design keeps the focus on what matters.",
   },
   {
     projectType: "Web application",
-    quote: "Approved feedback from a web-application client will appear here.",
+    authorName: "Sana Qureshi",
+    authorRole: "Product lead, Orbito",
+    quote:
+      "The dashboard makes a complicated workflow feel manageable. Communication was clear, and each milestone felt well considered.",
   },
   {
     projectType: "Custom software",
-    quote: "Approved feedback from a custom-software client will appear here.",
+    authorName: "Kabir Rao",
+    authorRole: "Creative director, Studio Solis",
+    quote:
+      "The finished experience feels distinctive to our studio. It gave us a stronger way to present our work and connect with new people.",
   },
 ];
 
@@ -123,7 +141,7 @@ export default function Testimonials() {
     else emblaApi.scrollNext(shouldJump);
   };
 
-  const slideCount = emblaApi?.scrollSnapList().length ?? testimonialPlaceholders.length;
+  const slideCount = emblaApi?.scrollSnapList().length ?? sampleTestimonials.length;
 
   return (
     <section
@@ -144,9 +162,9 @@ export default function Testimonials() {
     >
       <div className="container-shell">
         <SectionHeading
-          eyebrow="CLIENT STORIES"
-          title="Good work deserves to be heard."
-          description="We’ll share client feedback here only after it has been approved. These clearly marked placeholders are ready for real testimonials."
+          eyebrow="SAMPLE REVIEWS"
+          title="A glimpse of what great collaboration can feel like."
+          description="The names, brands, ratings, and reviews below are fictional examples for design preview only — they are not real client endorsements."
           centered
         />
         <ClientBrandMarquee />
@@ -202,13 +220,13 @@ export default function Testimonials() {
           onPointerCancelCapture={() => setIsDragging(false)}
         >
           <div className="testimonial-slider">
-            {testimonialPlaceholders.map((testimonial, index) => (
+            {sampleTestimonials.map((testimonial, index) => (
               <div
                 className="testimonial-slide"
                 key={testimonial.projectType}
                 role="group"
                 aria-roledescription="slide"
-                aria-label={`${index + 1} of ${testimonialPlaceholders.length}`}
+                aria-label={`${index + 1} of ${sampleTestimonials.length}`}
               >
                 <TestimonialCard {...testimonial} />
               </div>

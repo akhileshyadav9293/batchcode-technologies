@@ -476,46 +476,57 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent-lime); o
   background: linear-gradient(145deg, rgba(var(--brand-rgb-white), .045), rgba(var(--brand-rgb-white), .015));
   padding: 14px 18px;
 }
-.client-brand-placeholder-mark {
-  position: relative;
+.client-brand-mark {
   display: grid;
   width: 40px;
   height: 40px;
   flex: none;
   place-items: center;
-  overflow: hidden;
-  border: 1px solid rgba(var(--brand-rgb-primary), .3);
+  border: 1px solid rgba(var(--brand-rgb-primary), .24);
   border-radius: 13px;
   background: rgba(var(--brand-rgb-primary), .1);
+  color: var(--brand-primary-light);
+  font-family: var(--font-space), sans-serif;
+  font-size: 19px;
+  font-weight: 800;
 }
-.client-brand-placeholder-mark::before,
-.client-brand-placeholder-mark::after,
-.client-brand-placeholder-mark span {
-  position: absolute;
-  width: 15px;
-  height: 15px;
-  border: 1.5px solid var(--brand-primary-light);
-  border-radius: 5px;
-  content: "";
-  transform: rotate(45deg);
+.client-brand-mark[data-tone="mint"] {
+  border-color: rgba(110, 231, 183, .28);
+  background: rgba(110, 231, 183, .1);
+  color: #a7f3d0;
 }
-.client-brand-placeholder-mark::after {
-  width: 7px;
-  height: 7px;
-  border-color: var(--brand-lime);
+.client-brand-mark[data-tone="rose"] {
+  border-color: rgba(251, 113, 133, .28);
+  background: rgba(251, 113, 133, .1);
+  color: #fda4af;
 }
-.client-brand-placeholder-label,
-.client-brand-placeholder-name {
+.client-brand-mark[data-tone="amber"] {
+  border-color: rgba(251, 191, 36, .28);
+  background: rgba(251, 191, 36, .1);
+  color: #fcd34d;
+}
+.client-brand-mark[data-tone="violet"] {
+  border-color: rgba(167, 139, 250, .28);
+  background: rgba(167, 139, 250, .1);
+  color: #c4b5fd;
+}
+.client-brand-mark[data-tone="cyan"] {
+  border-color: rgba(103, 232, 249, .28);
+  background: rgba(103, 232, 249, .1);
+  color: #a5f3fc;
+}
+.client-brand-concept-label,
+.client-brand-concept-name {
   display: block;
 }
-.client-brand-placeholder-label {
+.client-brand-concept-label {
   color: var(--brand-subtle);
   font-size: 9px;
   font-weight: 800;
   letter-spacing: .14em;
   text-transform: uppercase;
 }
-.client-brand-placeholder-name {
+.client-brand-concept-name {
   margin-top: 3px;
   color: var(--brand-white);
   font-family: var(--font-space), sans-serif;
