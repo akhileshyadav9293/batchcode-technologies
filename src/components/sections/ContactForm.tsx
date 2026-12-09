@@ -88,7 +88,7 @@ export default function ContactForm() {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch("/__forms.html", {
+      const response = await fetch("/__forms", {
         method: "POST",
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
@@ -97,7 +97,9 @@ export default function ContactForm() {
       });
 
       if (!response.ok) {
-        throw new Error(`Form service responded with status ${response.status}.`);
+        throw new Error(
+          `The submission request returned ${response.status} ${response.statusText}.`,
+        );
       }
 
       setWhatsappUrl(
@@ -107,8 +109,9 @@ export default function ContactForm() {
       setIsPopupOpen(true);
     } catch (error) {
       console.error("Contact form submission failed.", error);
+      const reason = error instanceof Error ? ` ${error.message}` : "";
       setSubmissionError(
-        "We couldn't send your enquiry. Please try again later. Your details are still here.",
+        `We couldn't send your enquiry.${reason} Please try again later. Your details are still here.`,
       );
     } finally {
       setIsSubmitting(false);
