@@ -54,6 +54,18 @@ export default function ContactForm() {
     event.preventDefault();
     if (isSubmitting) return;
 
+    const hostname = window.location.hostname;
+    if (
+      hostname === "localhost" ||
+      hostname === "127.0.0.1" ||
+      hostname === "::1"
+    ) {
+      setSubmissionError(
+        "Local Next.js previews don't send enquiries to Netlify. Please submit from the deployed site. Your details are still here.",
+      );
+      return;
+    }
+
     const formData = new FormData(event.currentTarget);
     const encodedFormData = new URLSearchParams();
     formData.forEach((value, key) => {
@@ -98,7 +110,7 @@ export default function ContactForm() {
     } catch (error) {
       console.error("Netlify form submission failed.", error);
       setSubmissionError(
-        "We couldn't submit your enquiry to Netlify. If you're testing locally, use Netlify Dev or submit from the deployed site. Your details are still here.",
+        "We couldn't submit your enquiry to Netlify. Please try again later. Your details are still here.",
       );
     } finally {
       setIsSubmitting(false);
