@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { Menu, MessageCircle, X } from 'lucide-react';
 import { siteData } from '@/data/siteData';
 import BrandLogo from '@/components/brand/BrandLogo';
 
@@ -19,7 +19,6 @@ const links = [
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const whatsapp = `https://wa.me/${siteData.whatsappNumber}?text=${encodeURIComponent(siteData.whatsappMessage)}`;
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.07] bg-brand-header/85 backdrop-blur-xl">
@@ -46,14 +45,13 @@ export default function Navbar() {
         </div>
 
         <div className="hidden lg:block">
-          <a
+          <Link
             className="button-primary px-5! py-3! text-sm"
-            href={whatsapp}
-            target="_blank"
-            rel="noreferrer"
+            href="/contact"
+            aria-label="Let's Talk"
           >
-            Let&apos;s Talk <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
+            Let&apos;s Talk <MessageCircle size={16} aria-hidden="true" />
+          </Link>
         </div>
 
         <button
@@ -85,14 +83,14 @@ export default function Navbar() {
               {label}
             </Link>
           ))}
-          <a
+          <Link
             className="button-primary w-full"
-            href={whatsapp}
-            target="_blank"
-            rel="noreferrer"
+            href="/contact"
+            onClick={() => setOpen(false)}
+            aria-label="Let's Talk"
           >
-            Let&apos;s Talk <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
+            Let&apos;s Talk <MessageCircle size={16} aria-hidden="true" />
+          </Link>
         </div>
       </nav>
     </header>

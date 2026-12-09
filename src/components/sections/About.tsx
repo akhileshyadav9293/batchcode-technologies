@@ -19,7 +19,7 @@ export default function About() {
             title="Technology that works as hard as your business."
             description={`${siteData.brand} builds reliable websites, e-commerce platforms and custom software that make complex work simpler and help businesses grow.`}
           />
-          <a href="/contact" className="button-secondary mt-8">Get to know us <ArrowUpRight size={17} aria-hidden="true" /></a>
+          <a href="/contact" className="button-secondary mt-8">Get in touch <ArrowUpRight size={17} aria-hidden="true" /></a>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
           {values.map(({ icon: Icon, title, text }) => (

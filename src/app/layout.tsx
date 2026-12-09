@@ -3,6 +3,7 @@ import { Manrope, Space_Grotesk } from "next/font/google";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ScrollEffects from "@/components/effects/ScrollEffects";
+import BackToTop from "@/components/ui/BackToTop";
 import { siteData } from "@/data/siteData";
 import "./globals.css";
 
@@ -79,6 +80,7 @@ export default function RootLayout({
         <Navbar />
         {children}
         <Footer />
+        <BackToTop />
       </body>
     </html>
   );

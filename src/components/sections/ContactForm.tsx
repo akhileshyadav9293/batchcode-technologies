@@ -1,156 +1,372 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { CheckCircle2, Loader2, Send } from "lucide-react";
-import { services, siteData } from "@/data/siteData";
+import { MessageCircle } from "lucide-react";
+import Popup from "@/components/ui/Popup";
+import { siteData } from "@/data/siteData";
 
-type Status = "idle" | "submitting" | "success" | "error";
+type ContactDetails = {
+  name: string;
+  email: string;
+  phone: string;
+  service: string;
+  budget: string;
+  timeline: string;
+  details: string;
+};
 
-const budgets = ["Under ₹10,000", "₹10,000 – ₹25,000", "₹25,000 – ₹75,000", "₹75,000+", "Not sure yet"];
+const initialDetails: ContactDetails = {
+  name: "",
+  email: "",
+  phone: "",
+  service: "",
+  budget: "",
+  timeline: "",
+  details: "",
+};
 
-const fieldClass =
-  "mt-2 w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-sky-300/60 focus:bg-sky-300/[0.04] focus:ring-2 focus:ring-sky-300/20";
-const labelClass = "block text-xs font-bold uppercase tracking-[0.14em] text-slate-300";
+const fieldClassName =
+  "mt-2 w-full rounded-xl border border-white/10 bg-brand-input/80 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-sky-300/60 focus:ring-2 focus:ring-sky-300/10";
 
 export default function ContactForm() {
-  const [status, setStatus] = useState<Status>("idle");
+  const [details, setDetails] = useState(initialDetails);
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState("");
+  const [isWhatsAppPopupBlocked, setIsWhatsAppPopupBlocked] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submissionError, setSubmissionError] = useState("");
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  const updateField = (field: keyof ContactDetails, value: string) => {
+    setDetails((current) => ({ ...current, [field]: value }));
+    setIsPopupOpen(false);
+    setIsWhatsAppPopupBlocked(false);
+    setSubmissionError("");
+  };
+
+  const completedFields = [
+    details.name.trim().length > 0,
+    details.email.trim().length > 0,
+    details.service.length > 0,
+    details.details.trim().length >= 20,
+  ].filter(Boolean).length;
+  const completion = completedFields * 25;
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const form = event.currentTarget;
-    setStatus("submitting");
-    try {
-      const formData = new FormData(form);
-      const body = new URLSearchParams(formData as unknown as Record<string, string>).toString();
-      const res = await fetch("/__forms.html", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body,
-      });
-      if (!res.ok) throw new Error(`Request failed with ${res.status}`);
-      form.reset();
-      setStatus("success");
-    } catch {
-      setStatus("error");
+    if (isSubmitting) return;
+
+    const formData = new FormData(event.currentTarget);
+    const encodedFormData = new URLSearchParams();
+    formData.forEach((value, key) => {
+      if (typeof value === "string") {
+        encodedFormData.append(key, value);
+      }
+    });
+
+    const message = [
+      `New project enquiry for ${siteData.brand}`,
+      `Name: ${details.name.trim()}`,
+      `Email: ${details.email.trim()}`,
+      `Phone: ${details.phone.trim() || "Not provided"}`,
+      `Project type: ${details.service}`,
+      `Approximate budget: ${details.budget || "Not provided"}`,
+      `Preferred start: ${details.timeline || "Not provided"}`,
+      `Project details: ${details.details.trim()}`,
+    ].join("\n");
+    const url = `https://wa.me/${siteData.whatsappNumber}?text=${encodeURIComponent(message)}`;
+    const whatsappWindow = window.open(url, "_blank");
+
+    if (whatsappWindow) {
+      whatsappWindow.opener = null;
     }
-  }
+
+    setWhatsappUrl(url);
+    setIsWhatsAppPopupBlocked(!whatsappWindow);
+    setSubmissionError("");
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch("/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        body: encodedFormData.toString(),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Netlify Forms responded with status ${response.status}.`);
+      }
+
+      setDetails(initialDetails);
+      setIsPopupOpen(true);
+    } catch (error) {
+      console.error("Netlify form submission failed.", error);
+      setSubmissionError(
+        "We couldn't submit your enquiry. Please try again; your form details are still here.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   return (
-    <section id="contact-form" className="section-padding !pb-0" aria-labelledby="contact-form-title">
-      <div className="container-shell">
-        <div className="grid gap-12 lg:grid-cols-[.8fr_1.2fr]">
-          <div>
-            <p className="eyebrow">PROJECT ENQUIRY</p>
-            <h2 id="contact-form-title" className="section-title mt-5">
-              Send us a <span className="gradient-text">message</span>.
-            </h2>
-            <p className="mt-5 max-w-md text-sm leading-7 text-slate-400">
-              Fill in a few details about your project and we&apos;ll get back to you within one business day with
-              questions, ideas and a suggested next step.
-            </p>
-            <ul className="mt-8 space-y-3 text-sm text-slate-300">
-              <li className="flex gap-3"><CheckCircle2 size={18} className="mt-0.5 shrink-0 text-sky-300" /> No obligation, free consultation</li>
-              <li className="flex gap-3"><CheckCircle2 size={18} className="mt-0.5 shrink-0 text-sky-300" /> Clear, upfront pricing</li>
-              <li className="flex gap-3"><CheckCircle2 size={18} className="mt-0.5 shrink-0 text-sky-300" /> Your details stay private</li>
-            </ul>
-          </div>
-
-          <div className="rounded-[28px] border border-white/10 bg-brand-panel/60 p-6 backdrop-blur sm:p-8">
-            {status === "success" ? (
-              <div className="flex min-h-[420px] flex-col items-center justify-center text-center" role="status" aria-live="polite">
-                <span className="icon-box"><CheckCircle2 size={22} /></span>
-                <h3 className="mt-6 font-display text-2xl font-bold text-white">Thanks — message received.</h3>
-                <p className="mt-3 max-w-sm text-sm leading-7 text-slate-400">
-                  We&apos;ll review your project details and reply to you by email shortly.
-                </p>
-                <button type="button" onClick={() => setStatus("idle")} className="button-secondary mt-8">
-                  Send another message
-                </button>
-              </div>
-            ) : (
-              <form
-                name="contact"
-                method="POST"
-                data-netlify="true"
-                netlify-honeypot="bot-field"
-                onSubmit={handleSubmit}
-                className="grid gap-5 sm:grid-cols-2"
-              >
-                <input type="hidden" name="form-name" value="contact" />
-                <input type="hidden" name="subject" value={`New project enquiry - ${siteData.brand}`} />
-                <p className="hidden" aria-hidden="true">
-                  <label>
-                    Don&apos;t fill this out: <input name="bot-field" tabIndex={-1} autoComplete="off" />
-                  </label>
-                </p>
-
-                <div>
-                  <label htmlFor="cf-name" className={labelClass}>Name *</label>
-                  <input id="cf-name" name="name" type="text" required autoComplete="name" placeholder="Your full name" className={fieldClass} />
-                </div>
-                <div>
-                  <label htmlFor="cf-email" className={labelClass}>Email *</label>
-                  <input id="cf-email" name="email" type="email" required autoComplete="email" placeholder="you@company.com" className={fieldClass} />
-                </div>
-                <div className="sm:col-span-2">
-                  <label htmlFor="cf-company" className={labelClass}>Business name</label>
-                  <input id="cf-company" name="company" type="text" autoComplete="organization" placeholder="Optional" className={fieldClass} />
-                </div>
-                <div>
-                  <label htmlFor="cf-project" className={labelClass}>Project type</label>
-                  <select id="cf-project" name="projectType" defaultValue="" className={`${fieldClass} appearance-none`}>
-                    <option value="" disabled>Select a service</option>
-                    {services.map((s) => (
-                      <option key={s.title} value={s.title} className="bg-brand-panel">{s.title}</option>
-                    ))}
-                    <option value="Other" className="bg-brand-panel">Something else</option>
-                  </select>
-                </div>
-                <div>
-                  <label htmlFor="cf-budget" className={labelClass}>Budget</label>
-                  <select id="cf-budget" name="budget" defaultValue="" className={`${fieldClass} appearance-none`}>
-                    <option value="" disabled>Approximate budget</option>
-                    {budgets.map((b) => (
-                      <option key={b} value={b} className="bg-brand-panel">{b}</option>
-                    ))}
-                  </select>
-                </div>
-                <div className="sm:col-span-2">
-                  <label htmlFor="cf-message" className={labelClass}>Project details *</label>
-                  <textarea
-                    id="cf-message"
-                    name="message"
-                    required
-                    rows={5}
-                    placeholder="Tell us about your goals, timeline and anything you already have in place."
-                    className={`${fieldClass} resize-y`}
-                  />
-                </div>
-
-                <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-xs text-slate-500" aria-live="polite">
-                    {status === "error" ? (
-                      <span className="text-rose-300">
-                        Something went wrong. Please try again or email us at{" "}
-                        <a href={`mailto:${siteData.email}`} className="underline">{siteData.email}</a>.
-                      </span>
-                    ) : (
-                      "* Required fields"
-                    )}
-                  </p>
-                  <button type="submit" disabled={status === "submitting"} className="button-primary disabled:cursor-wait disabled:opacity-70">
-                    {status === "submitting" ? (
-                      <>Sending <Loader2 size={17} className="animate-spin" /></>
-                    ) : (
-                      <>Send message <Send size={17} /></>
-                    )}
-                  </button>
-                </div>
-              </form>
-            )}
-          </div>
+    <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-brand-panel/90 via-brand-surface to-brand-card-deep p-6 shadow-2xl shadow-black/20 sm:p-8 lg:p-10">
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <p className="eyebrow">PROJECT ENQUIRY</p>
+          <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            Tell us about your idea
+          </h2>
+          <p className="mt-2 max-w-xl text-sm leading-6 text-slate-400">
+            A few details help us make the first conversation useful.
+          </p>
+        </div>
+        <div className="rounded-2xl border border-sky-300/15 bg-sky-300/[.06] px-4 py-3 text-right">
+          <p className="text-[10px] font-bold uppercase tracking-[.16em] text-slate-400">
+            Brief progress
+          </p>
+          <p className="mt-1 font-display text-lg font-bold text-sky-200">
+            {completion}%
+          </p>
         </div>
       </div>
-    </section>
+
+      <div
+        className="mt-5 h-1.5 overflow-hidden rounded-full bg-white/10"
+        role="progressbar"
+        aria-label="Project brief completeness"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={completion}
+      >
+        <div
+          className="h-full rounded-full bg-gradient-to-r from-sky-400 to-cyan-200 transition-[width] duration-300"
+          style={{ width: `${completion}%` }}
+        />
+      </div>
+
+      <form
+        name="project-enquiry"
+        method="POST"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        hidden
+      >
+        <input type="hidden" name="form-name" value="project-enquiry" />
+        <input type="text" name="name" />
+        <input type="email" name="email" />
+        <input type="tel" name="phone" />
+        <input type="text" name="service" />
+        <input type="text" name="budget" />
+        <input type="text" name="timeline" />
+        <textarea name="details" />
+        <input type="text" name="bot-field" />
+      </form>
+
+      <form
+        className="mt-7 space-y-5"
+        name="project-enquiry"
+        method="POST"
+        onSubmit={handleSubmit}
+      >
+        <input type="hidden" name="form-name" value="project-enquiry" />
+        <div className="hidden" aria-hidden="true">
+          <label>
+            Don&apos;t fill this out if you&apos;re human:
+            <input name="bot-field" tabIndex={-1} autoComplete="off" />
+          </label>
+        </div>
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label className="text-xs font-semibold text-slate-200" htmlFor="contact-name">
+              Your name <span className="text-sky-300">*</span>
+            </label>
+            <input
+              className={fieldClassName}
+              id="contact-name"
+              name="name"
+              autoComplete="name"
+              placeholder="e.g. Alex Morgan"
+              required
+              value={details.name}
+              onChange={(event) => updateField("name", event.target.value)}
+            />
+          </div>
+          <div>
+            <label className="text-xs font-semibold text-slate-200" htmlFor="contact-email">
+              Work email <span className="text-sky-300">*</span>
+            </label>
+            <input
+              className={fieldClassName}
+              id="contact-email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              placeholder="you@company.com"
+              required
+              value={details.email}
+              onChange={(event) => updateField("email", event.target.value)}
+            />
+          </div>
+        </div>
+
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label className="text-xs font-semibold text-slate-200" htmlFor="contact-phone">
+              Phone number <span className="text-slate-500">(optional)</span>
+            </label>
+            <input
+              className={fieldClassName}
+              id="contact-phone"
+              name="phone"
+              type="tel"
+              autoComplete="tel"
+              placeholder="+91 98765 43210"
+              value={details.phone}
+              onChange={(event) => updateField("phone", event.target.value)}
+            />
+          </div>
+          <div>
+            <label className="text-xs font-semibold text-slate-200" htmlFor="contact-service">
+              What do you need? <span className="text-sky-300">*</span>
+            </label>
+            <select
+              className={fieldClassName}
+              id="contact-service"
+              name="service"
+              required
+              value={details.service}
+              onChange={(event) => updateField("service", event.target.value)}
+            >
+              <option className="bg-brand-surface" value="" disabled>
+                Choose a project type
+              </option>
+              <option className="bg-brand-surface" value="Business website">Business website</option>
+              <option className="bg-brand-surface" value="E-commerce store">E-commerce store</option>
+              <option className="bg-brand-surface" value="Web application">Web application</option>
+              <option className="bg-brand-surface" value="Landing page">Landing page</option>
+              <option className="bg-brand-surface" value="Something else">Something else</option>
+            </select>
+          </div>
+        </div>
+
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label className="text-xs font-semibold text-slate-200" htmlFor="contact-budget">
+              Approximate budget <span className="text-slate-500">(optional)</span>
+            </label>
+            <select
+              className={fieldClassName}
+              id="contact-budget"
+              name="budget"
+              value={details.budget}
+              onChange={(event) => updateField("budget", event.target.value)}
+            >
+              <option className="bg-brand-surface" value="">Select a range</option>
+              <option className="bg-brand-surface" value="Under ₹10,000">Under ₹10,000</option>
+              <option className="bg-brand-surface" value="₹10,000–₹25,000">₹10,000–₹25,000</option>
+              <option className="bg-brand-surface" value="₹25,000–₹50,000">₹25,000–₹50,000</option>
+              <option className="bg-brand-surface" value="₹50,000+">₹50,000+</option>
+              <option className="bg-brand-surface" value="Not sure yet">Not sure yet</option>
+            </select>
+          </div>
+          <div>
+            <label className="text-xs font-semibold text-slate-200" htmlFor="contact-timeline">
+              When would you like to start? <span className="text-slate-500">(optional)</span>
+            </label>
+            <select
+              className={fieldClassName}
+              id="contact-timeline"
+              name="timeline"
+              value={details.timeline}
+              onChange={(event) => updateField("timeline", event.target.value)}
+            >
+              <option className="bg-brand-surface" value="">Choose a timeline</option>
+              <option className="bg-brand-surface" value="As soon as possible">As soon as possible</option>
+              <option className="bg-brand-surface" value="Within a month">Within a month</option>
+              <option className="bg-brand-surface" value="In 1–3 months">In 1–3 months</option>
+              <option className="bg-brand-surface" value="I am exploring options">I am exploring options</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label className="text-xs font-semibold text-slate-200" htmlFor="contact-details">
+            What are you looking to build? <span className="text-sky-300">*</span>
+          </label>
+          <textarea
+            className={`${fieldClassName} min-h-32 resize-y`}
+            id="contact-details"
+            name="details"
+            placeholder="Tell us about your goals, audience, or any features you have in mind (at least 20 characters)."
+            required
+            minLength={20}
+            value={details.details}
+            onChange={(event) => updateField("details", event.target.value)}
+          />
+          <p className="mt-2 text-right text-xs text-slate-500">
+            {details.details.length} characters
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-4 pt-1 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs leading-5 text-slate-500">
+            We&apos;ll send your enquiry securely and open a WhatsApp draft for you.
+          </p>
+          <button className="button-primary shrink-0" type="submit" disabled={isSubmitting}>
+            {isSubmitting ? "Sending enquiry..." : "Send enquiry"}
+            <MessageCircle size={16} />
+          </button>
+        </div>
+        {submissionError && (
+          <p className="text-sm text-rose-300" role="alert">
+            {submissionError}
+          </p>
+        )}
+      </form>
+
+      <Popup
+        isOpen={isPopupOpen}
+        onClose={() => setIsPopupOpen(false)}
+        eyebrow="PROJECT ENQUIRY RECEIVED"
+        title="Thanks for sharing your project with us!"
+        description={
+          <>
+            <p>
+              We&apos;ve successfully received your project enquiry and
+              appreciate you taking the time to share your requirements.
+            </p>
+            <p>
+              Our team will carefully review your project details, budget, and
+              timeline. We&apos;ll get in touch with you soon to discuss the
+              next steps and explore how{" "}
+              <strong className="font-display text-white">{siteData.brand}</strong>{" "}
+              can bring your vision to life.
+            </p>
+          </>
+        }
+      >
+        <div className="flex flex-col justify-center gap-3 sm:flex-row">
+          {isWhatsAppPopupBlocked && whatsappUrl && (
+            <a
+              className="button-secondary"
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open WhatsApp <MessageCircle size={16} />
+            </a>
+          )}
+          <button
+            className="button-primary"
+            type="button"
+            onClick={() => setIsPopupOpen(false)}
+          >
+            Got it
+          </button>
+        </div>
+      </Popup>
+    </div>
   );
 }
