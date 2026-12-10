@@ -1,8 +1,8 @@
-import { ArrowUpRight, Code2, LayoutTemplate, MonitorSmartphone, ShoppingBag } from "lucide-react";
+import { ArrowUpRight, Code2, LayoutTemplate, MonitorSmartphone, ShoppingBag, Smartphone } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 import { services } from "@/data/siteData";
 
-const icons = [MonitorSmartphone, LayoutTemplate, ShoppingBag, Code2];
+const icons = [MonitorSmartphone, LayoutTemplate, ShoppingBag, Code2, Smartphone];
 
 export default function Services() {
   return (

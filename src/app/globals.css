@@ -608,3 +608,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent-lime); o
   .client-brand-track { animation: none; }
   .client-brand-list[aria-hidden="true"] { display: none; }
 }
+.nl-badge,
+#nl-badge-frame {
+  display: none !important;
+}

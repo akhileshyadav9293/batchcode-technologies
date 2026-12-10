@@ -14,7 +14,7 @@ export default function HomePageContent() {
       <Services />
       <About />
       <Portfolio />
-      <Testimonials />
+      {/* <Testimonials /> */}
       <Process />
       <Pricing />
       <Contact />
