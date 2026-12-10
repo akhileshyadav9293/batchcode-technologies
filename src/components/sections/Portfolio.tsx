@@ -9,8 +9,8 @@ export default function Portfolio() {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading
             eyebrow="SELECTED CONCEPTS"
-            title="Good work should make a good first impression."
-            description="A glimpse of the kind of digital experiences we can create for your business."
+            title="Digital ideas for every kind of business."
+            description="Explore concept websites and apps shaped around the needs of different industries."
           />
           <p className="max-w-xs text-xs leading-6 text-slate-500">These are illustrative concept projects for presentation. Replace them with completed client work before launch.</p>
         </div>

@@ -1,7 +1,7 @@
 export const siteData = {
   brand: "BatchCode Technologies",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://batchcodetech.com",
-  email: "hello@batchcodetech.com",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://batchcodetechnologies.com",
+  email: "info@batchcodetechnologies.com",
   // Replace this with your real WhatsApp number in international format, digits only.
   whatsappNumber: "919165360293",
   whatsappMessage:
@@ -37,6 +37,13 @@ export const services = [
       "Custom dashboards, portals and integrations that simplify operations and support your workflows.",
     tag: "Custom software",
   },
+  {
+    number: "05",
+    title: "Mobile & Web Apps",
+    description:
+      "Build custom Android, iOS, and web apps, from customer-facing products to industry-specific dashboards and business tools.",
+    tag: "App development",
+  },
 ];
 
 export const projects = [
@@ -63,6 +70,60 @@ export const projects = [
     type: "Real estate website",
     color: "from-violet-500/20 via-fuchsia-500/10 to-pink-500/20",
     initials: "UN",
+  },
+  {
+    category: "FINANCE",
+    title: "FinEdge Finance",
+    description:
+      "A clear dashboard for tracking accounts, payments, and financial goals.",
+    type: "Personal finance app",
+    color: "from-emerald-500/25 via-cyan-500/10 to-teal-500/20",
+    initials: "FE",
+  },
+  {
+    category: "FOOD & BEVERAGE",
+    title: "Table & Thyme",
+    description:
+      "A restaurant experience for exploring menus, booking tables, and ordering takeaway.",
+    type: "Restaurant ordering app",
+    color: "from-amber-500/25 via-orange-500/10 to-rose-500/20",
+    initials: "TT",
+  },
+  {
+    category: "TRAVEL",
+    title: "Roamly Travel",
+    description:
+      "A trip-planning app for discovering destinations, building itineraries, and managing bookings.",
+    type: "Travel booking app",
+    color: "from-cyan-500/25 via-sky-500/10 to-blue-500/20",
+    initials: "RT",
+  },
+  {
+    category: "RETAIL",
+    title: "MarketLane",
+    description:
+      "A streamlined shopping experience with product discovery and order tracking.",
+    type: "Retail e-commerce app",
+    color: "from-violet-500/25 via-indigo-500/10 to-blue-500/20",
+    initials: "ML",
+  },
+  {
+    category: "FITNESS & WELLNESS",
+    title: "PulseFit",
+    description:
+      "A wellness app for planning workouts, tracking progress, and building healthy routines.",
+    type: "Fitness app",
+    color: "from-lime-500/20 via-emerald-500/10 to-teal-500/20",
+    initials: "PF",
+  },
+  {
+    category: "LOGISTICS",
+    title: "ShipShape",
+    description:
+      "An operations dashboard for monitoring deliveries, routes, and shipment status.",
+    type: "Logistics management app",
+    color: "from-orange-500/20 via-amber-500/10 to-red-500/20",
+    initials: "SS",
   },
 ];
 

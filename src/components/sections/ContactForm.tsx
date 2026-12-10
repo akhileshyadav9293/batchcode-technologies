@@ -88,7 +88,7 @@ export default function ContactForm() {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch("/__forms", {
+      const response = await fetch("/", {
         method: "POST",
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
@@ -158,6 +158,8 @@ export default function ContactForm() {
         className="mt-7 space-y-5"
         name="project-enquiry"
         method="POST"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
         onSubmit={handleSubmit}
       >
         <input type="hidden" name="form-name" value="project-enquiry" />
