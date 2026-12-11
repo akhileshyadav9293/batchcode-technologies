@@ -28,6 +28,13 @@ const initialDetails: ContactDetails = {
 const fieldClassName =
   "mt-2 w-full rounded-xl border border-white/10 bg-brand-input/80 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-sky-300/60 focus:ring-2 focus:ring-sky-300/10";
 
+const web3FormsAccessKey = "e49c217f-8239-4a36-b3e1-ec3212d8a508";
+
+type Web3FormsResponse = {
+  success: boolean;
+  message?: string;
+};
+
 export default function ContactForm() {
   const [details, setDetails] = useState(initialDetails);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
@@ -54,30 +61,14 @@ export default function ContactForm() {
     event.preventDefault();
     if (isSubmitting) return;
 
-    const hostname = window.location.hostname;
-    if (
-      hostname === "localhost" ||
-      hostname === "127.0.0.1" ||
-      hostname === "::1"
-    ) {
-      setSubmissionError(
-        "Local previews don't deliver enquiries. Please submit from the published site. Your details are still here.",
-      );
-      return;
-    }
-
     const formData = new FormData(event.currentTarget);
-    const encodedFormData = new URLSearchParams();
-    formData.forEach((value, key) => {
-      if (typeof value === "string") {
-        encodedFormData.append(key, value);
-      }
-    });
-    encodedFormData.set("form-name", contactFormData.formName);
-    encodedFormData.set(
+    formData.append("access_key", web3FormsAccessKey);
+    formData.set(
       "subject",
       `New project enquiry from ${details.name.trim() || "website visitor"}`,
     );
+    formData.set("from_name", siteData.brand);
+    formData.set("replyto", details.email.trim());
 
     const message = [
       `New project enquiry for ${siteData.brand}`,
@@ -93,17 +84,16 @@ export default function ContactForm() {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch("/", {
+      const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-        body: encodedFormData.toString(),
+        body: formData,
       });
+      const data = (await response.json()) as Web3FormsResponse;
 
-      if (!response.ok) {
+      if (!response.ok || !data.success) {
         throw new Error(
-          `The submission request returned ${response.status} ${response.statusText}.`,
+          data.message ||
+            `The submission request returned ${response.status} ${response.statusText}.`,
         );
       }
 
@@ -161,19 +151,8 @@ export default function ContactForm() {
 
       <form
         className="mt-7 space-y-5"
-        name={contactFormData.formName}
-        method="POST"
-        action="/"
-        encType="application/x-www-form-urlencoded"
-        data-netlify="true"
-        netlify-honeypot="bot-field"
         onSubmit={handleSubmit}
       >
-        <input
-          type="hidden"
-          name="form-name"
-          value={contactFormData.formName}
-        />
         <input
           type="hidden"
           name="subject"
@@ -182,7 +161,7 @@ export default function ContactForm() {
         <div className="hidden" aria-hidden="true">
           <label>
             Don&apos;t fill this out if you&apos;re human:
-            <input name="bot-field" tabIndex={-1} autoComplete="off" />
+            <input name="botcheck" tabIndex={-1} autoComplete="off" />
           </label>
         </div>
         <div className="grid gap-5 sm:grid-cols-2">

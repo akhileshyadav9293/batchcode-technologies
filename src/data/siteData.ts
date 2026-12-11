@@ -9,7 +9,6 @@ export const siteData = {
 };
 
 export const contactFormData = {
-  formName: "project-enquiry",
   projectTypes: [
     "Business website",
     "E-commerce store",
