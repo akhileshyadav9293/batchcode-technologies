@@ -34,7 +34,7 @@ Open http://localhost:3000. The preview command serves the production build and 
 
 ## Notes
 - The project enquiry form submits to Netlify Forms. Keep `public/__forms.html` in place so Netlify can detect the form during deployment. The form field names in that file must stay in sync with `ContactForm.jsx`.
-- The enquiry form uses Netlify's built-in reCAPTCHA v2. Enable reCAPTCHA in the Netlify site settings before publishing.
+- The enquiry form uses Netlify's hCaptcha integration. Enable hCaptcha in the Netlify site settings before publishing.
 - In the Netlify site settings, enable form detection and redeploy the site. To receive email, add an email notification for the `project-enquiry` form and send it to `info@batchcodetechnologies.com`; submissions are also available in the Netlify Forms dashboard.
 - Pricing and portfolio content are editable demo content. Confirm scope and prices before sharing with clients.
 - The external Unsplash images are illustrative placeholders. Replace them with your own licensed assets before launch.

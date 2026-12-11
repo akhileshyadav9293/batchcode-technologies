@@ -156,7 +156,7 @@ export default function ContactForm() {
         action="/"
         encType="application/x-www-form-urlencoded"
         data-netlify="true"
-        data-netlify-recaptcha="true"
+        data-netlify-hcaptcha="true"
         netlify-honeypot="bot-field"
         onSubmit={handleSubmit}
       >
@@ -324,7 +324,7 @@ export default function ContactForm() {
 
         <div
           className="overflow-hidden rounded-xl"
-          data-netlify-recaptcha="true"
+          data-netlify-hcaptcha="true"
         />
 
         <div className="flex flex-col gap-4 pt-1 sm:flex-row sm:items-center sm:justify-between">

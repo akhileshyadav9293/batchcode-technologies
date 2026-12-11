@@ -6,7 +6,7 @@
     <title>Forms</title>
   </head>
   <body>
-    <form name="project-enquiry" method="POST" data-netlify="true" data-netlify-recaptcha="true" netlify-honeypot="bot-field" hidden>
+    <form name="project-enquiry" method="POST" data-netlify="true" data-netlify-hcaptcha="true" netlify-honeypot="bot-field" hidden>
       <input type="hidden" name="form-name" value="project-enquiry" />
       <input type="hidden" name="subject" />
       <input type="text" name="name" />
@@ -17,7 +17,7 @@
       <select name="timeline"><option value="">-</option></select>
       <textarea name="details"></textarea>
       <input name="bot-field" />
-      <div data-netlify-recaptcha="true"></div>
+      <div data-netlify-hcaptcha="true"></div>
     </form>
   </body>
 </html>
