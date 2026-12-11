@@ -8,6 +8,30 @@ export const siteData = {
     "Hi BatchCode Technologies, I would like to discuss a website or software project.",
 };
 
+export const contactFormData = {
+  formName: "project-enquiry",
+  projectTypes: [
+    "Business website",
+    "E-commerce store",
+    "Web application",
+    "Landing page",
+    "Something else",
+  ],
+  budgets: [
+    "Under ₹10,000",
+    "₹10,000–₹25,000",
+    "₹25,000–₹50,000",
+    "₹50,000+",
+    "Not sure yet",
+  ],
+  timelines: [
+    "As soon as possible",
+    "Within a month",
+    "In 1–3 months",
+    "I am exploring options",
+  ],
+};
+
 export const services = [
   {
     number: "01",

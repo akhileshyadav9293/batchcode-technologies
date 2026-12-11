@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { MessageCircle, Send } from "lucide-react";
 import Popup from "@/components/ui/Popup";
-import { siteData } from "@/data/siteData";
+import { contactFormData, siteData } from "@/data/siteData";
 
 type ContactDetails = {
   name: string;
@@ -73,6 +73,11 @@ export default function ContactForm() {
         encodedFormData.append(key, value);
       }
     });
+    encodedFormData.set("form-name", contactFormData.formName);
+    encodedFormData.set(
+      "subject",
+      `New project enquiry from ${details.name.trim() || "website visitor"}`,
+    );
 
     const message = [
       `New project enquiry for ${siteData.brand}`,
@@ -156,13 +161,19 @@ export default function ContactForm() {
 
       <form
         className="mt-7 space-y-5"
-        name="project-enquiry"
+        name={contactFormData.formName}
         method="POST"
+        action="/"
+        encType="application/x-www-form-urlencoded"
         data-netlify="true"
         netlify-honeypot="bot-field"
         onSubmit={handleSubmit}
       >
-        <input type="hidden" name="form-name" value="project-enquiry" />
+        <input
+          type="hidden"
+          name="form-name"
+          value={contactFormData.formName}
+        />
         <input
           type="hidden"
           name="subject"
@@ -239,11 +250,15 @@ export default function ContactForm() {
               <option className="bg-brand-surface" value="" disabled>
                 Choose a project type
               </option>
-              <option className="bg-brand-surface" value="Business website">Business website</option>
-              <option className="bg-brand-surface" value="E-commerce store">E-commerce store</option>
-              <option className="bg-brand-surface" value="Web application">Web application</option>
-              <option className="bg-brand-surface" value="Landing page">Landing page</option>
-              <option className="bg-brand-surface" value="Something else">Something else</option>
+              {contactFormData.projectTypes.map((projectType) => (
+                <option
+                  className="bg-brand-surface"
+                  value={projectType}
+                  key={projectType}
+                >
+                  {projectType}
+                </option>
+              ))}
             </select>
           </div>
         </div>
@@ -261,11 +276,15 @@ export default function ContactForm() {
               onChange={(event) => updateField("budget", event.target.value)}
             >
               <option className="bg-brand-surface" value="">Select a range</option>
-              <option className="bg-brand-surface" value="Under ₹10,000">Under ₹10,000</option>
-              <option className="bg-brand-surface" value="₹10,000–₹25,000">₹10,000–₹25,000</option>
-              <option className="bg-brand-surface" value="₹25,000–₹50,000">₹25,000–₹50,000</option>
-              <option className="bg-brand-surface" value="₹50,000+">₹50,000+</option>
-              <option className="bg-brand-surface" value="Not sure yet">Not sure yet</option>
+              {contactFormData.budgets.map((budget) => (
+                <option
+                  className="bg-brand-surface"
+                  value={budget}
+                  key={budget}
+                >
+                  {budget}
+                </option>
+              ))}
             </select>
           </div>
           <div>
@@ -280,10 +299,15 @@ export default function ContactForm() {
               onChange={(event) => updateField("timeline", event.target.value)}
             >
               <option className="bg-brand-surface" value="">Choose a timeline</option>
-              <option className="bg-brand-surface" value="As soon as possible">As soon as possible</option>
-              <option className="bg-brand-surface" value="Within a month">Within a month</option>
-              <option className="bg-brand-surface" value="In 1–3 months">In 1–3 months</option>
-              <option className="bg-brand-surface" value="I am exploring options">I am exploring options</option>
+              {contactFormData.timelines.map((timeline) => (
+                <option
+                  className="bg-brand-surface"
+                  value={timeline}
+                  key={timeline}
+                >
+                  {timeline}
+                </option>
+              ))}
             </select>
           </div>
         </div>
