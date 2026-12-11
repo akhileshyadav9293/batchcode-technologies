@@ -22,6 +22,9 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL(siteData.siteUrl),
   alternates: { canonical: "/" },
+  verification: {
+    google: "3Cx1RB_eee-ze1f3ES72bJ12Mf0do-gZ2yDZwB3XKgk",
+  },
   icons: { icon: "/assets/logo/batchcode-favicon.ico" },
   title: {
     default: `${siteData.brand} | Web & Software Development`,
