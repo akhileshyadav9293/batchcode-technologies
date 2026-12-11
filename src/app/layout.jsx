@@ -1,4 +1,5 @@
 import { Manrope, Space_Grotesk } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ScrollEffects from "@/components/effects/ScrollEffects";
@@ -81,6 +82,7 @@ export default function RootLayout({ children }) {
         {children}
         <Footer />
         <BackToTop />
+        <Analytics />
       </body>
     </html>
   );
