@@ -2,16 +2,9 @@ import { CheckCircle2, Mail, MapPin, MessageCircle } from "lucide-react";
 import { siteData } from "@/data/siteData";
 import ContactForm from "@/components/sections/ContactForm";
 
-type ContactProps = {
-  pageLayout?: boolean;
-};
-
 function ContactDetails({
   whatsapp,
   showAction = true,
-}: {
-  whatsapp: string;
-  showAction?: boolean;
 }) {
   return (
     <aside className="rounded-2xl border border-white/10 bg-black/10 p-6 backdrop-blur">
@@ -63,7 +56,7 @@ function ContactDetails({
   );
 }
 
-export default function Contact({ pageLayout = false }: ContactProps) {
+export default function Contact({ pageLayout = false }) {
   const whatsapp = `https://wa.me/${siteData.whatsappNumber}?text=${encodeURIComponent(siteData.whatsappMessage)}`;
 
   if (pageLayout) {

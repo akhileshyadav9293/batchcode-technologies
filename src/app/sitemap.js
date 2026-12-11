@@ -1,11 +1,10 @@
-import type { MetadataRoute } from "next";
 import { siteData } from "@/data/siteData";
 
 export const dynamic = "force-static";
 
 const routes = ["", "/services", "/work", "/process", "/pricing", "/about", "/contact"];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default function sitemap() {
   return routes.map((route) => ({
     url: new URL(route, siteData.siteUrl).toString(),
     changeFrequency: "monthly",

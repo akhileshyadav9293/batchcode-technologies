@@ -58,7 +58,7 @@ const sampleTestimonials = [
 ];
 
 export default function Testimonials() {
-  const sectionRef = useRef<HTMLElement>(null);
+  const sectionRef = useRef(null);
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: "start",
     loop: true,
@@ -106,7 +106,7 @@ export default function Testimonials() {
     };
   }, [emblaApi, updateSelectedIndex]);
 
-  const goToSlide = useCallback((index: number) => {
+  const goToSlide = useCallback((index) => {
     if (!emblaApi) return;
 
     const shouldJump = window.matchMedia(
@@ -132,7 +132,7 @@ export default function Testimonials() {
     return () => window.clearInterval(timer);
   }, [emblaApi, isPaused, isPlaying, isVisible]);
 
-  const scrollBy = (direction: "previous" | "next") => {
+  const scrollBy = (direction) => {
     if (!emblaApi) return;
     const shouldJump = window.matchMedia(
       "(prefers-reduced-motion: reduce)",

@@ -1,21 +1,11 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 import { MessageCircle, Send } from "lucide-react";
 import Popup from "@/components/ui/Popup";
 import { contactFormData, siteData } from "@/data/siteData";
 
-type ContactDetails = {
-  name: string;
-  email: string;
-  phone: string;
-  service: string;
-  budget: string;
-  timeline: string;
-  details: string;
-};
-
-const initialDetails: ContactDetails = {
+const initialDetails = {
   name: "",
   email: "",
   phone: "",
@@ -35,7 +25,7 @@ export default function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submissionError, setSubmissionError] = useState("");
 
-  const updateField = (field: keyof ContactDetails, value: string) => {
+  const updateField = (field, value) => {
     setDetails((current) => ({ ...current, [field]: value }));
     setIsPopupOpen(false);
     setWhatsappUrl("");
@@ -50,7 +40,7 @@ export default function ContactForm() {
   ].filter(Boolean).length;
   const completion = completedFields * 25;
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
     if (isSubmitting) return;
 

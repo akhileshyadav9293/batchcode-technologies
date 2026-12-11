@@ -5,7 +5,7 @@ import { useEffect } from "react";
 export default function ScrollEffects() {
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let observer: IntersectionObserver | null = null;
+    let observer = null;
     if (!reducedMotion && "IntersectionObserver" in window) {
       observer = new IntersectionObserver(
         (entries) => {
@@ -29,9 +29,7 @@ export default function ScrollEffects() {
       ).forEach((element, index) => {
         if (!element.classList.contains("scroll-reveal")) {
           element.classList.add("scroll-reveal");
-          if (element instanceof HTMLElement) {
-            element.style.setProperty("--reveal-delay", `${Math.min(index % 4, 3) * 80}ms`);
-          }
+          element.style.setProperty("--reveal-delay", `${Math.min(index % 4, 3) * 80}ms`);
         }
         if (reducedMotion || !observer) {
           element.classList.add("is-revealed");
@@ -47,7 +45,7 @@ export default function ScrollEffects() {
     mutationObserver.observe(document.body, { childList: true, subtree: true });
 
     let frame = 0;
-    const handlePointerMove = (event: PointerEvent) => {
+    const handlePointerMove = (event) => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         document.documentElement.style.setProperty("--pointer-x", `${event.clientX}px`);

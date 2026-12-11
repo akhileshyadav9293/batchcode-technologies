@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Manrope, Space_Grotesk } from "next/font/google";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -19,7 +18,7 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
-export const metadata: Metadata = {
+export const metadata = {
   metadataBase: new URL(siteData.siteUrl),
   alternates: { canonical: "/" },
   verification: {
@@ -71,9 +70,7 @@ const organizationSchema = {
   ],
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={`${manrope.variable} ${spaceGrotesk.variable}`}>

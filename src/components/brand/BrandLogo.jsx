@@ -1,11 +1,6 @@
 import Image from "next/image";
 
-type BrandLogoProps = {
-  size?: number;
-  showAiTagline?: boolean;
-};
-
-export default function BrandLogo({ size = 60, }: BrandLogoProps) {
+export default function BrandLogo({ size = 60 }) {
   return (
     <div className="inline-flex items-center gap-2">
       <Image
