@@ -1,18 +1,11 @@
 import { Quote, Star, UserRound } from "lucide-react";
 
-type TestimonialCardProps = {
-  quote: string;
-  projectType: string;
-  authorName: string;
-  authorRole: string;
-};
-
 export default function TestimonialCard({
   quote,
   projectType,
   authorName,
   authorRole,
-}: TestimonialCardProps) {
+}) {
   return (
     <article className="testimonial-card flex min-h-72 flex-col rounded-3xl p-6 sm:p-8">
       <div className="flex items-center justify-between gap-4">

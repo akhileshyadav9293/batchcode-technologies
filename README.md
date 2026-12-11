@@ -1,6 +1,6 @@
 # BatchCode Technologies
 
-A responsive technology company website built with Next.js App Router, TypeScript, Tailwind CSS v4 and Lucide React.
+A responsive technology company website built with Next.js App Router, React JSX, Tailwind CSS v4 and Lucide React.
 
 ## Requirements
 - Node.js 20.9+

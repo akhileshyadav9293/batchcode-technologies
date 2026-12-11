@@ -7,7 +7,7 @@ const conceptBrands = [
   { name: "Studio Solis", mark: "S", tone: "cyan" },
 ];
 
-function BrandConceptList({ copy = false }: { copy?: boolean }) {
+function BrandConceptList({ copy = false }) {
   return (
     <div className="client-brand-list" role={copy ? undefined : "list"} aria-hidden={copy}>
       {conceptBrands.map((brand) => (

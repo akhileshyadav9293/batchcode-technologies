@@ -8,7 +8,7 @@ import { processSteps } from "@/data/siteData";
 const stepIcons = [Compass, PencilRuler, Code2, Rocket];
 
 export default function Process() {
-  const sectionRef = useRef<HTMLElement>(null);
+  const sectionRef = useRef(null);
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
@@ -30,7 +30,7 @@ export default function Process() {
 
         observer.disconnect();
         let startTime = 0;
-        const animate = (time: number) => {
+        const animate = (time) => {
           if (startTime === 0) startTime = time;
           const nextProgress = Math.min((time - startTime) / 2400, 1);
           setProgress(nextProgress);

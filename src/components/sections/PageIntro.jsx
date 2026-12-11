@@ -1,10 +1,4 @@
-type Props = {
-  eyebrow: string;
-  title: string;
-  description: string;
-};
-
-export default function PageIntro({ eyebrow, title, description }: Props) {
+export default function PageIntro({ eyebrow, title, description }) {
   return (
     <section className="page-intro" aria-labelledby="page-title">
       <div className="container-shell">

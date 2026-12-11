@@ -1,16 +1,7 @@
 "use client";
 
-import { useEffect, useId, useRef, type ReactNode } from "react";
+import { useEffect, useId, useRef } from "react";
 import { Sparkles, X } from "lucide-react";
-
-type PopupProps = {
-  isOpen: boolean;
-  onClose: () => void;
-  eyebrow: string;
-  title: string;
-  description: ReactNode;
-  children: ReactNode;
-};
 
 export default function Popup({
   isOpen,
@@ -19,8 +10,8 @@ export default function Popup({
   title,
   description,
   children,
-}: PopupProps) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
+}) {
+  const dialogRef = useRef(null);
   const titleId = useId();
   const descriptionId = useId();
 
