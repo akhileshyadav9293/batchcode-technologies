@@ -26,6 +26,7 @@ export default function ContactForm() {
   const [whatsappUrl, setWhatsappUrl] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submissionError, setSubmissionError] = useState("");
+  const [result, setResult] = useState("");
   const [captchaToken, setCaptchaToken] = useState("");
   const captchaRef = useRef(null);
 
@@ -34,6 +35,7 @@ export default function ContactForm() {
     setIsPopupOpen(false);
     setWhatsappUrl("");
     setSubmissionError("");
+    setResult("");
     setCaptchaToken("");
   };
 
@@ -66,7 +68,7 @@ export default function ContactForm() {
       return;
     }
 
-    const formData = new FormData(event.currentTarget);
+    const formData = new FormData(event.target);
     formData.set("access_key", siteData.web3FormsAccessKey);
     formData.set("subject", `New project enquiry from ${details.name.trim() || "website visitor"}`);
     formData.set("from_name", siteData.brand);
@@ -84,6 +86,7 @@ export default function ContactForm() {
       `Project details: ${details.details.trim()}`,
     ].join("\n");
     setSubmissionError("");
+    setResult("Sending....");
     setIsSubmitting(true);
 
     try {
@@ -103,12 +106,15 @@ export default function ContactForm() {
         `https://wa.me/${siteData.whatsappNumber}?text=${encodeURIComponent(message)}`,
       );
       setDetails(initialDetails);
+      event.target.reset();
       setCaptchaToken("");
       captchaRef.current?.resetCaptcha();
+      setResult("Form Submitted Successfully");
       setIsPopupOpen(true);
     } catch (error) {
       console.error("Contact form submission failed.", error);
       const reason = error instanceof Error ? ` ${error.message}` : "";
+      setResult("Error");
       setSubmissionError(
         `We couldn't send your enquiry.${reason} Please try again later. Your details are still here.`,
       );
@@ -343,6 +349,14 @@ export default function ContactForm() {
         {submissionError && (
           <p className="text-sm text-rose-300" role="alert">
             {submissionError}
+          </p>
+        )}
+        {result && (
+          <p
+            className={`text-sm ${result === "Error" ? "text-rose-300" : "text-slate-300"}`}
+            role="status"
+          >
+            {result}
           </p>
         )}
       </form>
