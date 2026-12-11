@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import HCaptcha from "@hcaptcha/react-hcaptcha";
 import { MessageCircle, Send } from "lucide-react";
 import Popup from "@/components/ui/Popup";
 import { contactFormData, siteData } from "@/data/siteData";
@@ -17,6 +18,7 @@ const initialDetails = {
 
 const fieldClassName =
   "mt-2 w-full rounded-xl border border-white/10 bg-brand-input/80 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-sky-300/60 focus:ring-2 focus:ring-sky-300/10";
+const hCaptchaSiteKey = "50b2fe65-b00b-4b9e-ad62-3ba471098be2";
 
 export default function ContactForm() {
   const [details, setDetails] = useState(initialDetails);
@@ -24,12 +26,15 @@ export default function ContactForm() {
   const [whatsappUrl, setWhatsappUrl] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submissionError, setSubmissionError] = useState("");
+  const [captchaToken, setCaptchaToken] = useState("");
+  const captchaRef = useRef(null);
 
   const updateField = (field, value) => {
     setDetails((current) => ({ ...current, [field]: value }));
     setIsPopupOpen(false);
     setWhatsappUrl("");
     setSubmissionError("");
+    setCaptchaToken("");
   };
 
   const completedFields = [
@@ -44,6 +49,11 @@ export default function ContactForm() {
     event.preventDefault();
     if (isSubmitting) return;
 
+    if (!captchaToken) {
+      setSubmissionError("Please complete the hCaptcha check before sending your enquiry.");
+      return;
+    }
+
     const hostname = window.location.hostname;
     if (
       hostname === "localhost" ||
@@ -57,17 +67,11 @@ export default function ContactForm() {
     }
 
     const formData = new FormData(event.currentTarget);
-    const encodedFormData = new URLSearchParams();
-    formData.forEach((value, key) => {
-      if (typeof value === "string") {
-        encodedFormData.append(key, value);
-      }
-    });
-    encodedFormData.set("form-name", contactFormData.formName);
-    encodedFormData.set(
-      "subject",
-      `New project enquiry from ${details.name.trim() || "website visitor"}`,
-    );
+    formData.set("access_key", siteData.web3FormsAccessKey);
+    formData.set("subject", `New project enquiry from ${details.name.trim() || "website visitor"}`);
+    formData.set("from_name", siteData.brand);
+    formData.set("replyto", details.email.trim());
+    formData.set("h-captcha-response", captchaToken);
 
     const message = [
       `New project enquiry for ${siteData.brand}`,
@@ -83,17 +87,15 @@ export default function ContactForm() {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch("/", {
+      const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-        body: encodedFormData.toString(),
+        body: formData,
       });
+      const result = await response.json();
 
-      if (!response.ok) {
+      if (!response.ok || !result.success) {
         throw new Error(
-          `The submission request returned ${response.status} ${response.statusText}.`,
+          result.message || `The submission request returned ${response.status} ${response.statusText}.`,
         );
       }
 
@@ -101,6 +103,8 @@ export default function ContactForm() {
         `https://wa.me/${siteData.whatsappNumber}?text=${encodeURIComponent(message)}`,
       );
       setDetails(initialDetails);
+      setCaptchaToken("");
+      captchaRef.current?.resetCaptcha();
       setIsPopupOpen(true);
     } catch (error) {
       console.error("Contact form submission failed.", error);
@@ -155,27 +159,21 @@ export default function ContactForm() {
         method="POST"
         action="/"
         encType="application/x-www-form-urlencoded"
-        data-netlify="true"
-        data-netlify-hcaptcha="true"
-        netlify-honeypot="bot-field"
         onSubmit={handleSubmit}
       >
-        <input
-          type="hidden"
-          name="form-name"
-          value={contactFormData.formName}
-        />
+        <input type="hidden" name="access_key" value={siteData.web3FormsAccessKey} />
         <input
           type="hidden"
           name="subject"
           value={`New project enquiry from ${details.name.trim() || "website visitor"}`}
         />
-        <div className="hidden" aria-hidden="true">
-          <label>
-            Don&apos;t fill this out if you&apos;re human:
-            <input name="bot-field" tabIndex={-1} autoComplete="off" />
-          </label>
-        </div>
+        <input
+          className="hidden"
+          name="botcheck"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+        />
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
             <label className="text-xs font-semibold text-slate-200" htmlFor="contact-name">
@@ -322,10 +320,16 @@ export default function ContactForm() {
           </p>
         </div>
 
-        <div
-          className="overflow-hidden rounded-xl"
-          data-netlify-hcaptcha="true"
-        />
+        <div className="overflow-hidden rounded-xl">
+          <HCaptcha
+            ref={captchaRef}
+            sitekey={hCaptchaSiteKey}
+            reCaptchaCompat={false}
+            onVerify={setCaptchaToken}
+            onExpire={() => setCaptchaToken("")}
+            onError={() => setCaptchaToken("")}
+          />
+        </div>
 
         <div className="flex flex-col gap-4 pt-1 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs leading-5 text-slate-500">

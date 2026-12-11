@@ -6,6 +6,9 @@ export const siteData = {
   whatsappNumber: "919165360293",
   whatsappMessage:
     "Hi BatchCode Technologies, I would like to discuss a website or software project.",
+  web3FormsAccessKey:
+    process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ||
+    "e49c217f-8239-4a36-b3e1-ec3212d8a508",
 };
 
 export const contactFormData = {
