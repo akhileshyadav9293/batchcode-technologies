@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { siteData } from "@/data/siteData";
 
+export const dynamic = "force-static";
+
 const routes = ["", "/services", "/work", "/process", "/pricing", "/about", "/contact"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
