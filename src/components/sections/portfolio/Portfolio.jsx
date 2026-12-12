@@ -9,12 +9,14 @@ import Button from "@/components/ui/Button";
 
 const categories = ["All", ...new Set(projects.map((project) => project.category))];
 
-export default function Portfolio({ showFilters = false }) {
+export default function Portfolio({ showFilters = false, limit }) {
   const [activeCategory, setActiveCategory] = useState("All");
   const filteredProjects =
     activeCategory === "All"
       ? projects
       : projects.filter((project) => project.category === activeCategory);
+  const visibleProjects =
+    limit === undefined ? filteredProjects : filteredProjects.slice(0, limit);
 
   return (
     <section id="work" className="section-padding">
@@ -44,7 +46,7 @@ export default function Portfolio({ showFilters = false }) {
           </div>
         ) : null}
         <div className="mt-14 grid gap-5 lg:grid-cols-3">
-          {filteredProjects.map((project, index) => (
+          {visibleProjects.map((project, index) => (
             <article key={project.title} className="project-card group">
               <div className={`relative flex flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-br ${project.color} p-5`}>
                 <div className="absolute inset-0 opacity-30" style={{ backgroundImage: "linear-gradient(rgba(var(--brand-rgb-white),.08) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--brand-rgb-white),.08) 1px, transparent 1px)", backgroundSize: "28px 28px" }} />

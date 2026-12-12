@@ -13,7 +13,7 @@ export default function HomePageContent() {
       <Hero />
       <Services />
       <About />
-      <Portfolio />
+      <Portfolio limit={6} />
       {/* <Testimonials /> */}
       <Process />
       <Pricing />
