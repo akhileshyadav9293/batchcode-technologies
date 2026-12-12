@@ -149,15 +149,15 @@ export const projects = [
     color: "from-lime-500/20 via-emerald-500/10 to-teal-500/20",
     initials: "PF",
   },
-  {
-    category: "LOGISTICS",
-    title: "ShipShape",
-    description:
-      "An operations dashboard for monitoring deliveries, routes, and shipment status.",
-    type: "Logistics management app",
-    color: "from-orange-500/20 via-amber-500/10 to-red-500/20",
-    initials: "SS",
-  },
+  // {
+  //   category: "LOGISTICS",
+  //   title: "ShipShape",
+  //   description:
+  //     "An operations dashboard for monitoring deliveries, routes, and shipment status.",
+  //   type: "Logistics management app",
+  //   color: "from-orange-500/20 via-amber-500/10 to-red-500/20",
+  //   initials: "SS",
+  // },
 ];
 
 export const processSteps = [
