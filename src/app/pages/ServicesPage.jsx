@@ -1,5 +1,5 @@
-import PageIntro from "@/components/sections/PageIntro";
-import Services from "@/components/sections/Services";
+import PageIntro from "@/components/sections/common/PageIntro";
+import Services from "@/components/sections/services/Services";
 
 export default function ServicesPage() {
   return (

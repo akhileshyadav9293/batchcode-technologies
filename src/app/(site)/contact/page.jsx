@@ -1,4 +1,4 @@
-import ContactPage from "@/components/pages/ContactPage";
+import ContactPage from "@/app/pages/ContactPage";
 import { siteData } from "@/data/siteData";
 
 export const metadata = {

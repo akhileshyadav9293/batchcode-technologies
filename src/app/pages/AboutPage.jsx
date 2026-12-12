@@ -1,5 +1,5 @@
-import PageIntro from "@/components/sections/PageIntro";
-import About from "@/components/sections/About";
+import PageIntro from "@/components/sections/common/PageIntro";
+import About from "@/components/sections/about/About";
 import { siteData } from "@/data/siteData";
 
 export default function AboutPage() {

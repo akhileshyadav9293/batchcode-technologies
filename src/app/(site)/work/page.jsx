@@ -1,4 +1,4 @@
-import WorkPage from "@/components/pages/WorkPage";
+import WorkPage from "@/app/pages/WorkPage";
 import { siteData } from "@/data/siteData";
 
 export const metadata = {

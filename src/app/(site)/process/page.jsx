@@ -1,4 +1,4 @@
-import ProcessPage from "@/components/pages/ProcessPage";
+import ProcessPage from "@/app/pages/ProcessPage";
 import { siteData } from "@/data/siteData";
 
 export const metadata = {

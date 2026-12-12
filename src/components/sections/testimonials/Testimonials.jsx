@@ -8,9 +8,10 @@ import {
 } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
-import SectionHeading from "@/components/sections/SectionHeading";
+import SectionHeading from "../common/SectionHeading";
 import ClientBrandMarquee from "@/components/ui/ClientBrandMarquee";
 import TestimonialCard from "@/components/ui/TestimonialCard";
+import Button from "@/components/ui/Button";
 
 const sampleTestimonials = [
   {
@@ -170,24 +171,27 @@ export default function Testimonials() {
         <ClientBrandMarquee />
         <div className="testimonial-slider-controls mt-12">
           <div className="flex items-center gap-3">
-            <button
-              className="button-secondary !h-11 !min-h-11 !w-11 !rounded-full !p-0"
+            <Button
+              variant="secondary"
+              className="!h-11 !min-h-11 !w-11 !rounded-full !p-0"
               type="button"
               aria-label="Previous testimonial"
               onClick={() => scrollBy("previous")}
             >
               <ArrowLeft size={17} />
-            </button>
-            <button
-              className="button-secondary !h-11 !min-h-11 !w-11 !rounded-full !p-0"
+            </Button>
+            <Button
+              variant="secondary"
+              className="!h-11 !min-h-11 !w-11 !rounded-full !p-0"
               type="button"
               aria-label="Next testimonial"
               onClick={() => scrollBy("next")}
             >
               <ArrowRight size={17} />
-            </button>
-            <button
-              className="button-secondary !h-11 !min-h-11 !rounded-full !px-4"
+            </Button>
+            <Button
+              variant="secondary"
+              className="!h-11 !min-h-11 !rounded-full !px-4"
               type="button"
               aria-label={isPlaying ? "Pause automatic slide rotation" : "Play automatic slide rotation"}
               aria-pressed={isPlaying}
@@ -200,7 +204,7 @@ export default function Testimonials() {
               <span className="text-xs font-bold">
                 {isPlaying ? "Pause" : "Play"}
               </span>
-            </button>
+            </Button>
           </div>
           <span className="font-display text-sm font-bold tracking-widest text-slate-400" aria-live="polite">
             {String(activeIndex + 1).padStart(2, "0")}

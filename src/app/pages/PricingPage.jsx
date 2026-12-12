@@ -1,5 +1,5 @@
-import PageIntro from "@/components/sections/PageIntro";
-import Pricing from "@/components/sections/Pricing";
+import PageIntro from "@/components/sections/common/PageIntro";
+import Pricing from "@/components/sections/pricing/Pricing";
 
 export default function PricingPage() {
   return (

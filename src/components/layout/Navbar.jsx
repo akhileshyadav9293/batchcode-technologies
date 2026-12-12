@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { Menu, MessageCircle, X } from 'lucide-react';
 import { siteData } from '@/data/siteData';
 import BrandLogo from '@/components/brand/BrandLogo';
+import Button from '@/components/ui/Button';
 
 const links = [
   ['Services', '/services'],
@@ -45,13 +46,13 @@ export default function Navbar() {
         </div>
 
         <div className="hidden lg:block">
-          <Link
-            className="button-primary px-5! py-3! text-sm"
+          <Button
+            className="px-5! py-3! text-sm"
             href="/contact"
             aria-label="Let's Talk"
           >
             Let&apos;s Talk <MessageCircle size={16} aria-hidden="true" />
-          </Link>
+          </Button>
         </div>
 
         <button
@@ -83,14 +84,14 @@ export default function Navbar() {
               {label}
             </Link>
           ))}
-          <Link
-            className="button-primary w-full"
+          <Button
+            className="w-full"
             href="/contact"
             onClick={() => setOpen(false)}
             aria-label="Let's Talk"
           >
             Let&apos;s Talk <MessageCircle size={16} aria-hidden="true" />
-          </Link>
+          </Button>
         </div>
       </nav>
     </header>

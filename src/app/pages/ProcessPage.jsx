@@ -1,5 +1,5 @@
-import PageIntro from "@/components/sections/PageIntro";
-import Process from "@/components/sections/Process";
+import PageIntro from "@/components/sections/common/PageIntro";
+import Process from "@/components/sections/process/Process";
 
 export default function ProcessPage() {
   return (

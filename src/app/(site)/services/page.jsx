@@ -1,4 +1,4 @@
-import ServicesPage from "@/components/pages/ServicesPage";
+import ServicesPage from "@/app/pages/ServicesPage";
 import { siteData } from "@/data/siteData";
 
 export const metadata = {

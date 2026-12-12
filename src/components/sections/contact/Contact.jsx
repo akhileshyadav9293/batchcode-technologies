@@ -1,6 +1,7 @@
 import { CheckCircle2, Mail, MapPin, MessageCircle } from "lucide-react";
 import { siteData } from "@/data/siteData";
-import ContactForm from "@/components/sections/ContactForm";
+import ContactForm from "./ContactForm";
+import Button from "@/components/ui/Button";
 
 function ContactDetails({
   whatsapp,
@@ -43,14 +44,15 @@ function ContactDetails({
       </div>
 
       {showAction && (
-        <a
+        <Button
           href={whatsapp}
           target="_blank"
           rel="noopener noreferrer"
-          className="button-secondary mt-8 w-full !border-white/15 !text-white hover:!bg-white/10"
+          variant="secondary"
+          className="mt-8 w-full"
         >
           <MessageCircle size={17} /> Start a conversation
-        </a>
+        </Button>
       )}
     </aside>
   );
@@ -113,20 +115,19 @@ export default function Contact({ pageLayout = false }) {
                   goals and suggest a practical technical approach.
                 </p>
                 <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                  <a
+                  <Button
                     href={whatsapp}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="button-primary"
                   >
                     Start on WhatsApp <MessageCircle size={17} />
-                  </a>
-                  <a
+                  </Button>
+                  <Button
                     href={`mailto:${siteData.email}?subject=${emailSubject}&body=${emailBody}`}
-                    className="button-secondary"
+                    variant="secondary"
                   >
                     Send an email <Mail size={17} />
-                  </a>
+                  </Button>
                 </div>
               </div>
               <ContactDetails whatsapp={whatsapp} showAction={false} />
