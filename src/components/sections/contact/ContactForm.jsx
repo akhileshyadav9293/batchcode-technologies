@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import HCaptcha from "@hcaptcha/react-hcaptcha";
 import { MessageCircle, Send } from "lucide-react";
 import Popup from "@/components/ui/Popup";
+import Button from "@/components/ui/Button";
 import { contactFormData, siteData } from "@/data/siteData";
 
 const initialDetails = {
@@ -341,10 +342,10 @@ export default function ContactForm() {
           <p className="text-xs leading-5 text-slate-500">
             Your enquiry will be sent securely. You can also continue on WhatsApp.
           </p>
-          <button className="button-primary shrink-0" type="submit" disabled={isSubmitting}>
+          <Button className="shrink-0" type="submit" disabled={isSubmitting}>
             {isSubmitting ? "Sending enquiry..." : "Send enquiry"}
             <Send size={16} />
-          </button>
+          </Button>
         </div>
         {submissionError && (
           <p className="text-sm text-rose-300" role="alert">
@@ -384,22 +385,21 @@ export default function ContactForm() {
       >
         <div className="flex flex-col justify-center gap-3 sm:flex-row">
           {whatsappUrl && (
-            <a
-              className="button-secondary"
+            <Button
+              variant="secondary"
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
             >
               Continue on WhatsApp <MessageCircle size={16} />
-            </a>
+            </Button>
           )}
-          <button
-            className="button-primary"
+          <Button
             type="button"
             onClick={() => setIsPopupOpen(false)}
           >
             Got it
-          </button>
+          </Button>
         </div>
       </Popup>
     </div>

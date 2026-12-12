@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowUpRight, CheckCircle2, Code2, Layers3 } from "lucide-react";
+import Button from "@/components/ui/Button";
 
 export default function Hero() {
   return (
@@ -19,12 +20,12 @@ export default function Hero() {
             BatchCode Technologies designs and builds fast websites, online stores and custom software that help businesses work smarter and grow.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <a href="/contact" className="button-primary">
+            <Button href="/contact" variant="primary">
               Start a project <ArrowUpRight size={18} />
-            </a>
-            <a href="/work" className="button-secondary">
+            </Button>
+            <Button href="/work" variant="secondary">
               Explore our work <ArrowDown size={17} />
-            </a>
+            </Button>
           </div>
           <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-400">
             {["Modern web engineering", "Reliable development", "Built to scale"].map((item) => (

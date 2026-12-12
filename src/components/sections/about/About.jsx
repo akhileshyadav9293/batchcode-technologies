@@ -1,6 +1,7 @@
 import { ArrowUpRight, BadgeCheck, Gauge, HeartHandshake, ShieldCheck } from "lucide-react";
-import SectionHeading from "./SectionHeading";
+import SectionHeading from "../common/SectionHeading";
 import { siteData } from "@/data/siteData";
+import Button from "@/components/ui/Button";
 
 const values = [
   { icon: Gauge, title: "Performance by design", text: "Fast, responsive experiences built to work smoothly across devices." },
@@ -19,7 +20,7 @@ export default function About() {
             title="Technology that works as hard as your business."
             description={`${siteData.brand} builds reliable websites, e-commerce platforms and custom software that make complex work simpler and help businesses grow.`}
           />
-          <a href="/contact" className="button-secondary mt-8">Get in touch <ArrowUpRight size={17} aria-hidden="true" /></a>
+          <Button href="/contact" variant="secondary" className="mt-8">Get in touch <ArrowUpRight size={17} aria-hidden="true" /></Button>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
           {values.map(({ icon: Icon, title, text }) => (

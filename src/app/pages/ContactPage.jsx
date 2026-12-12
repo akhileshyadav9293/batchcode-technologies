@@ -1,6 +1,6 @@
-import PageIntro from "@/components/sections/PageIntro";
-import Contact from "@/components/sections/Contact";
-import ContactForm from "@/components/sections/ContactForm";
+import PageIntro from "@/components/sections/common/PageIntro";
+import Contact from "@/components/sections/contact/Contact";
+import ContactForm from "@/components/sections/contact/ContactForm";
 
 export default function ContactPage() {
   return (

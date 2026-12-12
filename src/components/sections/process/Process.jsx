@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Code2, Compass, PencilRuler, Rocket } from "lucide-react";
-import SectionHeading from "./SectionHeading";
+import SectionHeading from "../common/SectionHeading";
 import { processSteps } from "@/data/siteData";
 
 const stepIcons = [Compass, PencilRuler, Code2, Rocket];

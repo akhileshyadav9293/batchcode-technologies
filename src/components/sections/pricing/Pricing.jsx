@@ -1,6 +1,7 @@
 import { ArrowUpRight, Check } from "lucide-react";
-import SectionHeading from "./SectionHeading";
+import SectionHeading from "../common/SectionHeading";
 import { packages } from "@/data/siteData";
+import Button from "@/components/ui/Button";
 
 export default function Pricing() {
   return (
@@ -19,10 +20,15 @@ export default function Pricing() {
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-sky-300">{item.name}</p>
                 <p className="mt-3 min-h-12 text-sm leading-6 text-slate-400">{item.description}</p>
                 <p className="mt-7 font-display text-4xl font-bold tracking-tight text-white">{item.price}</p>
+                {item.priceUsd ? (
+                  <p className="mt-2 text-sm font-semibold text-sky-300">
+                    {item.priceUsd === "Custom quote" ? item.priceUsd : `${item.priceUsd} USD`}
+                  </p>
+                ) : null}
                 <p className="mt-1 text-xs text-slate-500">Starting price · final quote after scope</p>
-                <a href="/contact" className={item.featured ? "button-primary mt-7 w-full" : "button-secondary mt-7 w-full"}>
+                <Button href="/contact" variant={item.featured ? "primary" : "secondary"} className="mt-7 w-full">
                   Discuss this plan <ArrowUpRight size={16} />
-                </a>
+                </Button>
                 <div className="my-7 h-px bg-white/10" />
                 <p className="text-xs font-bold uppercase tracking-wider text-slate-300">What&apos;s included</p>
                 <ul className="mt-5 space-y-4">

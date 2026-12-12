@@ -75,20 +75,26 @@ export const services = [
 
 export const projects = [
   {
-    category: "EDUCATION",
-    title: "LearnSpace Academy",
-    description: "A clean course discovery and admission experience.",
-    type: "Education website",
+    category: "Retails & E-commerce",
+    title: "Rudranshi Enterprises",
+    description:
+      "A hardware services website for laptop and desktop repair, CCTV cameras, and professional installation.",
+    type: "Hardware services website",
     color: "from-sky-500/25 via-blue-500/10 to-indigo-500/20",
-    initials: "LS",
+    initials: "RE",
+    image: "/assets/images/thumbnails/portfolio/rudranshi-portfolio-card.webp",
+    imageAlt: "Rudranshi Enterprises portfolio card",
   },
   {
-    category: "HEALTHCARE",
-    title: "CarePoint Clinic",
-    description: "A welcoming digital front door for a modern clinic.",
-    type: "Clinic website",
+    category: "IT SERVICES",
+    title: "Coterie Systems",
+    description: "Coterie is one of India’s leading full-service technology, advisory and software development companies. ",
+    type: "IT website",
     color: "from-emerald-500/20 via-teal-500/10 to-cyan-500/20",
     initials: "CP",
+    link: "https://www.coteriesystemsopc.com/",
+    image: "/assets/images/thumbnails/portfolio/coterie-portfolio-card.webp",
+    imageAlt: "Coterie Systems portfolio card",
   },
   {
     category: "REAL ESTATE",
@@ -182,6 +188,7 @@ export const packages = [
     name: "Launch",
     description: "A professional starting point for a new business.",
     price: "₹7,999",
+    priceUsd: "$95",
     featured: false,
     features: [
       "Up to 5 website pages",
@@ -195,6 +202,7 @@ export const packages = [
     name: "Grow",
     description: "More room to showcase your services and grow enquiries.",
     price: "₹12,999",
+    priceUsd: "$155",
     featured: true,
     features: [
       "Up to 8 website pages",
@@ -209,6 +217,7 @@ export const packages = [
     name: "Custom",
     description: "A tailored solution for stores and unique workflows.",
     price: "Let's talk",
+    priceUsd: "Custom quote",
     featured: false,
     features: [
       "E-commerce / web application",
