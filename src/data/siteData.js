@@ -2,6 +2,12 @@ export const siteData = {
   brand: "BatchCode Technologies",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://batchcodetechnologies.com",
   email: "info@batchcodetechnologies.com",
+  socialLinks: {
+    facebook: "#",
+    instagram: "#",
+    telegram: "#",
+    linkedin: "#",
+  },
   // Replace this with your real WhatsApp number in international format, digits only.
   whatsappNumber: "919165360293",
   whatsappMessage:
@@ -10,6 +16,13 @@ export const siteData = {
     process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ||
     "e49c217f-8239-4a36-b3e1-ec3212d8a508",
 };
+
+export const industrySlug = (category) =>
+  category
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 
 export const contactFormData = {
   formName: "project-enquiry",
@@ -71,6 +84,34 @@ export const services = [
       "Build custom Android, iOS, and web apps, from customer-facing products to industry-specific dashboards and business tools.",
     tag: "App development",
   },
+  {
+    number: "06",
+    title: "SaaS Products",
+    description:
+      "Design and build subscription-based software products, from a focused MVP to a scalable platform.",
+    tag: "SaaS development",
+  },
+  {
+    number: "07",
+    title: "BPO Services",
+    description:
+      "Improve day-to-day operations with dependable outsourced customer support and back-office process assistance.",
+    tag: "Business process outsourcing",
+  },
+  {
+    number: "08",
+    title: "KPO Services",
+    description:
+      "Support informed decisions with outsourced research, data analysis, and specialized knowledge services.",
+    tag: "Knowledge process outsourcing",
+  },
+  {
+    number: "09",
+    title: "White-label Development",
+    description:
+      "Expand your delivery capacity with web and software development provided behind your brand.",
+    tag: "Partner services",
+  },
 ];
 
 export const projects = [
@@ -86,7 +127,7 @@ export const projects = [
     imageAlt: "Rudranshi Enterprises portfolio card",
   },
   {
-    category: "IT SERVICES",
+    category: "Corporate Services",
     title: "Coterie Systems",
     description: "Coterie is one of India’s leading full-service technology, advisory and software development companies. ",
     type: "IT website",
@@ -97,7 +138,7 @@ export const projects = [
     imageAlt: "Coterie Systems portfolio card",
   },
   {
-    category: "REAL ESTATE",
+    category: "Real Estate",
     title: "UrbanNest Realty",
     description: "A property browsing experience built for clarity.",
     type: "Real estate website",
@@ -105,7 +146,7 @@ export const projects = [
     initials: "UN",
   },
   {
-    category: "FINANCE",
+    category: "Finance",
     title: "FinEdge Finance",
     description:
       "A clear dashboard for tracking accounts, payments, and financial goals.",
@@ -114,7 +155,7 @@ export const projects = [
     initials: "FE",
   },
   {
-    category: "FOOD & BEVERAGE",
+    category: "Food & Beverage",
     title: "Table & Thyme",
     description:
       "A restaurant experience for exploring menus, booking tables, and ordering takeaway.",
@@ -123,7 +164,7 @@ export const projects = [
     initials: "TT",
   },
   {
-    category: "TRAVEL",
+    category: "Travel",
     title: "Roamly Travel",
     description:
       "A trip-planning app for discovering destinations, building itineraries, and managing bookings.",
@@ -132,16 +173,16 @@ export const projects = [
     initials: "RT",
   },
   {
-    category: "RETAIL",
-    title: "MarketLane",
+    category: "Education",
+    title: "LearnBridge",
     description:
-      "A streamlined shopping experience with product discovery and order tracking.",
-    type: "Retail e-commerce app",
+      "A learning platform for exploring courses, accessing lessons, and tracking student progress.",
+    type: "Online learning platform",
     color: "from-violet-500/25 via-indigo-500/10 to-blue-500/20",
-    initials: "ML",
+    initials: "LB",
   },
   {
-    category: "FITNESS & WELLNESS",
+    category: "Fitness & Wellness",
     title: "PulseFit",
     description:
       "A wellness app for planning workouts, tracking progress, and building healthy routines.",
@@ -149,15 +190,24 @@ export const projects = [
     color: "from-lime-500/20 via-emerald-500/10 to-teal-500/20",
     initials: "PF",
   },
-  // {
-  //   category: "LOGISTICS",
-  //   title: "ShipShape",
-  //   description:
-  //     "An operations dashboard for monitoring deliveries, routes, and shipment status.",
-  //   type: "Logistics management app",
-  //   color: "from-orange-500/20 via-amber-500/10 to-red-500/20",
-  //   initials: "SS",
-  // },
+  {
+    category: "Insurance",
+    title: "InsuraFlow",
+    description:
+      "A digital insurance platform for managing policies, comparing coverage, and tracking claims.",
+    type: "Insurance management platform",
+    color: "from-orange-500/20 via-amber-500/10 to-red-500/20",
+    initials: "IF",
+  },
+  {
+    category: "Healthcare",
+    title: "CarePath",
+    description:
+      "A patient-first healthcare platform for finding care, booking appointments, and managing health records.",
+    type: "Healthcare platform",
+    color: "from-emerald-500/20 via-teal-500/10 to-cyan-500/20",
+    initials: "CP",
+  },
 ];
 
 export const processSteps = [

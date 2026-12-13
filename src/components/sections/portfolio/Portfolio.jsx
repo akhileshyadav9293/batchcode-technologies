@@ -3,9 +3,9 @@
 import { useState } from "react";
 import { ExternalLink } from "lucide-react";
 import SectionHeading from "../common/SectionHeading";
-import { projects } from "@/data/siteData";
+import { industrySlug, projects } from "@/data/siteData";
 import Link from "next/link";
-import Button from "@/components/ui/Button";
+import PortfolioCategorySlider from "./PortfolioCategorySlider";
 
 const categories = ["All", ...new Set(projects.map((project) => project.category))];
 
@@ -30,24 +30,19 @@ export default function Portfolio({ showFilters = false, limit }) {
           <p className="max-w-xs text-xs leading-6 text-slate-500">These are illustrative concept projects for presentation. Replace them with completed client work before launch.</p>
         </div>
         {showFilters ? (
-          <div className="mt-8 flex flex-wrap gap-2" aria-label="Filter portfolio by category">
-            {categories.map((category) => (
-              <Button
-                key={category}
-                type="button"
-                onClick={() => setActiveCategory(category)}
-                aria-pressed={activeCategory === category}
-                variant={activeCategory === category ? "primary" : "secondary"}
-                className="!min-h-10 !px-4 !py-2 !text-xs cursor-pointer"
-              >
-                {category}
-              </Button>
-            ))}
-          </div>
+          <PortfolioCategorySlider
+            categories={categories}
+            activeCategory={activeCategory}
+            onCategoryChange={setActiveCategory}
+          />
         ) : null}
         <div className="mt-14 grid gap-5 lg:grid-cols-3">
           {visibleProjects.map((project, index) => (
-            <article key={project.title} className="project-card group">
+            <article
+              key={project.title}
+              id={`industry-${industrySlug(project.category)}`}
+              className="project-card group scroll-mt-28"
+            >
               <div className={`relative flex flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-br ${project.color} p-5`}>
                 <div className="absolute inset-0 opacity-30" style={{ backgroundImage: "linear-gradient(rgba(var(--brand-rgb-white),.08) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--brand-rgb-white),.08) 1px, transparent 1px)", backgroundSize: "28px 28px" }} />
                 <div className="relative flex items-center justify-between mb-4">

@@ -2,7 +2,19 @@ import { siteData } from "@/data/siteData";
 
 export const dynamic = "force-static";
 
-const routes = ["", "/services", "/work", "/process", "/pricing", "/about", "/contact"];
+const routes = [
+  "",
+  "/services",
+  "/work",
+  "/process",
+  "/pricing",
+  "/about",
+  "/contact",
+  "/careers",
+  "/privacy-policy",
+  "/terms-of-service",
+  "/cookie-policy",
+];
 
 export default function sitemap() {
   return routes.map((route) => ({
