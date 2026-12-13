@@ -1,8 +1,29 @@
-import { ArrowUpRight, Code2, LayoutTemplate, MonitorSmartphone, ShoppingBag, Smartphone } from "lucide-react";
+import {
+  ArrowUpRight,
+  BrainCircuit,
+  Cloud,
+  Code2,
+  Headset,
+  LayoutTemplate,
+  MonitorSmartphone,
+  ShoppingBag,
+  Smartphone,
+  Users,
+} from "lucide-react";
 import SectionHeading from "../common/SectionHeading";
 import { services } from "@/data/siteData";
 
-const icons = [MonitorSmartphone, LayoutTemplate, ShoppingBag, Code2, Smartphone];
+const icons = [
+  MonitorSmartphone,
+  LayoutTemplate,
+  ShoppingBag,
+  Code2,
+  Smartphone,
+  Cloud,
+  Headset,
+  BrainCircuit,
+  Users,
+];
 
 export default function Services() {
   return (
@@ -13,7 +34,7 @@ export default function Services() {
           title="Digital solutions built around your next big move."
           description="The right digital foundation helps your business look credible, reach more people and work smarter."
         />
-        <div className="mt-14 grid gap-4 md:grid-cols-2">
+        <div className="mt-14 grid gap-4 md:grid-cols-3">
           {services.map((service, index) => {
             const Icon = icons[index];
             return (

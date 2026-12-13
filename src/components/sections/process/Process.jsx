@@ -1,11 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Code2, Compass, PencilRuler, Rocket } from "lucide-react";
+import { Code2, Compass, PencilRuler, Rocket, Sparkles } from "lucide-react";
 import SectionHeading from "../common/SectionHeading";
 import { processSteps } from "@/data/siteData";
 
 const stepIcons = [Compass, PencilRuler, Code2, Rocket];
+const stepLabels = [
+  "Project signal",
+  "Experience design",
+  "Product engineering",
+  "Launch sequence",
+];
 
 export default function Process() {
   const sectionRef = useRef(null);
@@ -51,15 +57,23 @@ export default function Process() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="process" className="section-padding bg-brand-surface">
-      <div className="container-shell">
+    <section ref={sectionRef} id="process" className="process-section section-padding">
+      <div className="container-shell relative z-10">
         <SectionHeading
           eyebrow="HOW WE WORK"
           title="A clear process. No unnecessary complexity."
           description="You stay in the loop at every stage, from the first conversation to launch day."
           centered
         />
-        <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="process-status mt-8">
+          <span className="process-status-light" aria-hidden="true" />
+          <Sparkles size={14} aria-hidden="true" />
+          <span>AI-inspired workflow</span>
+          <span className="process-status-divider" aria-hidden="true" />
+          <span>{String(processSteps.length).padStart(2, "0")} connected stages</span>
+        </div>
+        <div className="process-step-grid mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="process-step-network" aria-hidden="true" />
           {processSteps.map((step) => {
             const stepIndex = Number(step.number) - 1;
             const stepProgress = Math.min(
@@ -83,25 +97,29 @@ export default function Process() {
                   style={{ width: `${stepProgress * 100}%` }}
                 />
                 <div className="process-step-content">
-                  <div className="flex items-center justify-between">
+                  <div className="process-step-meta">
                     <span
-                      className="font-display text-3xl font-bold tracking-tight text-sky-400"
+                      className="process-step-code"
                       style={{ opacity: 0.4 + stepProgress * 0.6 }}
                       aria-hidden="true"
                     >
-                      {String(displayedNumber).padStart(2, "0")}
+                      NODE / {String(displayedNumber).padStart(2, "0")}
                     </span>
                     <span className="process-step-icon" aria-hidden="true">
                       <StepIcon size={21} strokeWidth={1.8} />
                     </span>
                   </div>
-                  <h3 className="mt-7 font-display text-xl font-bold text-white">
+                  <h3 className="mt-8 font-display text-xl font-bold text-white">
                     <span className="sr-only">Step {step.number}: </span>
                     {step.title}
                   </h3>
                   <p className="mt-3 text-sm leading-7 text-slate-400">
                     {step.description}
                   </p>
+                  <div className="process-step-footer">
+                    <span>{stepLabels[stepIndex]}</span>
+                    <span className="process-step-signal" aria-hidden="true" />
+                  </div>
                 </div>
               </article>
             );
