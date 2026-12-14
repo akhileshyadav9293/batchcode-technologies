@@ -1,4 +1,4 @@
-import { Mail, MapPin, MessageCircle } from "lucide-react";
+import { Globe2, Mail, MapPin, MessageCircle } from "lucide-react";
 import { siteData } from "@/data/siteData";
 import Button from "@/components/ui/Button";
 
@@ -9,10 +9,11 @@ export default function ContactDetails({ whatsapp, showAction = true }) {
         LET&apos;S CONNECT
       </p>
       <h2 className="mt-4 font-display text-xl font-bold text-white">
-        Let's discuss your next big idea.
+        Let&apos;s discuss your next big idea.
       </h2>
       <p className="mt-3 text-sm leading-7 text-slate-400">
-      Tell us about your business goals, project requirements, or challenges. Our team will help you explore the right digital solution for your needs.
+        Tell us about your business goals, project requirements, or challenges.
+        Our team will help you explore the right digital solution for your needs.
       </p>
       <div className="mt-6 space-y-5">
         <div className="flex gap-3">
@@ -30,9 +31,18 @@ export default function ContactDetails({ whatsapp, showAction = true }) {
         <div className="flex gap-3">
           <MapPin className="mt-1 shrink-0 text-sky-300" size={18} />
           <div>
-            <p className="text-xs text-slate-500">Based in</p>
+            <p className="text-xs text-slate-500">Location</p>
             <p className="mt-1 text-sm text-white">
-              Indore, India · Working worldwide
+              Indore, Madhya Pradesh, India
+            </p>
+          </div>
+        </div>
+        <div className="flex gap-3">
+          <Globe2 className="mt-1 shrink-0 text-sky-300" size={18} />
+          <div>
+            <p className="text-xs text-slate-500">Service area</p>
+            <p className="mt-1 text-sm text-white">
+              Worldwide, where supported
             </p>
           </div>
         </div>
@@ -46,7 +56,7 @@ export default function ContactDetails({ whatsapp, showAction = true }) {
           variant="secondary"
           className="mt-8 w-full"
         >
-          <MessageCircle size={17} /> Start a conversation
+          <MessageCircle size={17} /> WhatsApp enquiry
         </Button>
       )}
     </aside>
