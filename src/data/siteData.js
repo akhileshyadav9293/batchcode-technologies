@@ -193,6 +193,7 @@ export const services = [
     ],
     technologies: ["React.js", "Next.js", "JavaScript"],
   },
+
   {
     number: "07",
     slug: "app-development",
