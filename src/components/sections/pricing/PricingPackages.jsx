@@ -4,6 +4,16 @@ import { packages, siteData } from "@/data/siteData";
 import Button from "@/components/ui/Button";
 import PricingAmount from "./PricingAmount";
 
+const detailRows = [
+  { key: "idealFor", label: "Ideal for" },
+  { key: "pages", label: "Pages" },
+  { key: "responsive", label: "Responsive design" },
+  { key: "seo", label: "SEO scope" },
+  { key: "revisions", label: "Revision policy" },
+  { key: "delivery", label: "Delivery estimate" },
+  { key: "support", label: "Support" },
+];
+
 export default function PricingPackages() {
   return (
     <section id="pricing" className="section-padding">
