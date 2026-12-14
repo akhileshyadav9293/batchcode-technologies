@@ -1,8 +1,9 @@
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, MessageCircle } from "lucide-react";
 import { siteData } from "@/data/siteData";
 import ContactForm from "./ContactForm";
 import ContactCard from "./ContactCard";
 import ContactDetails from "./ContactDetails";
+import Button from "@/components/ui/Button";
 
 export default function Contact({ pageLayout = false }) {
   const whatsapp = `https://wa.me/${siteData.whatsappNumber}?text=${encodeURIComponent(siteData.whatsappMessage)}`;
@@ -18,8 +19,8 @@ export default function Contact({ pageLayout = false }) {
                 Send us a <span className="gradient-text">message.</span>
               </h2>
               <p className="mt-5 max-w-lg text-sm leading-7 text-slate-400">
-                Tell us a little about what you&apos;re building. We&apos;ll learn
-                about your goals and suggest a practical next step.
+                Tell us a little about what you&apos;re building. We&apos;ll
+                learn about your goals and suggest a practical next step.
               </p>
               <ul className="mt-7 space-y-3">
                 {[
@@ -40,11 +41,24 @@ export default function Contact({ pageLayout = false }) {
                   </li>
                 ))}
               </ul>
+
+              <div className="mt-8">
+                <ContactDetails whatsapp={whatsapp} showAction={false} />
+                <Button
+                  href={whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="secondary"
+                  className="mt-4 w-full"
+                >
+                  <MessageCircle size={17} /> Prefer WhatsApp? Start here
+                </Button>
+              </div>
             </div>
             <ContactForm />
           </div>
 
-          <ContactCard whatsapp={whatsapp} />
+          {/* <ContactCard whatsapp={whatsapp} /> */}
         </div>
       </section>
     );

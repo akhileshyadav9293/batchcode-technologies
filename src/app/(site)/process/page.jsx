@@ -3,7 +3,7 @@ import { siteData } from "@/data/siteData";
 
 export const metadata = {
   title: "Our Software & Web Development Process",
-  description: `Learn how ${siteData.brand} takes digital projects from discovery and design through engineering, testing and launch.`,
+  description: `Learn how ${siteData.brand} delivers projects through discovery, planning, development, testing and launch handover.`,
   alternates: { canonical: "/process" },
 };
 

@@ -2,6 +2,7 @@ import { ArrowUpRight, Check } from "lucide-react";
 import SectionHeading from "../common/SectionHeading";
 import { packages } from "@/data/siteData";
 import Button from "@/components/ui/Button";
+import PricingAmount from "./PricingAmount";
 
 export default function Pricing() {
   return (
@@ -19,15 +20,15 @@ export default function Pricing() {
                 {item.featured ? <span className="absolute -top-3 left-7 rounded-full bg-sky-400 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-950">Popular choice</span> : null}
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-sky-300">{item.name}</p>
                 <p className="mt-3 min-h-12 text-sm leading-6 text-slate-400">{item.description}</p>
-                <p className="mt-7 font-display text-4xl font-bold tracking-tight text-white">{item.price}</p>
-                {item.priceUsd ? (
-                  <p className="mt-2 text-sm font-semibold text-sky-300">
-                    {item.priceUsd === "Custom quote" ? item.priceUsd : `${item.priceUsd} USD`}
-                  </p>
-                ) : null}
-                <p className="mt-1 text-xs text-slate-500">Starting price · final quote after scope</p>
+                <div className="mt-7">
+                  <PricingAmount
+                    priceInr={item.price}
+                    priceUsd={item.priceUsd}
+                  />
+                </div>
+                <p className="mt-2 text-xs text-slate-500">Starting prices · INR primary · USD also available · final quote after scope</p>
                 <Button href="/contact" variant={item.featured ? "primary" : "secondary"} className="mt-7 w-full">
-                  Discuss this plan <ArrowUpRight size={16} />
+                  {item.ctaLabel || "Discuss this plan"} <ArrowUpRight size={16} />
                 </Button>
                 <div className="my-7 h-px bg-white/10" />
                 <p className="text-xs font-bold uppercase tracking-wider text-slate-300">What&apos;s included</p>
@@ -42,7 +43,7 @@ export default function Pricing() {
             );
           })}
         </div>
-        <p className="mt-6 text-xs leading-6 text-slate-500">Prices are indicative starting rates. Domain, hosting, paid themes, premium plugins, payment gateway fees and third-party services are not included unless agreed in writing.</p>
+        <p className="mt-6 text-xs leading-6 text-slate-500">Prices are indicative starting rates in INR and USD. INR is primary; USD is shown for international clients. Domain, hosting, paid themes, premium plugins, payment gateway fees and third-party services are not included unless agreed in writing.</p>
       </div>
     </section>
   );
