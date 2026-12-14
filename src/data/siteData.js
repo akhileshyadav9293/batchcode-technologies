@@ -91,22 +91,9 @@ export const services = [
       "Design and build subscription-based software products, from a focused MVP to a scalable platform.",
     tag: "SaaS development",
   },
+
   {
     number: "07",
-    title: "BPO Services",
-    description:
-      "Improve day-to-day operations with dependable outsourced customer support and back-office process assistance.",
-    tag: "Business process outsourcing",
-  },
-  {
-    number: "08",
-    title: "KPO Services",
-    description:
-      "Support informed decisions with outsourced research, data analysis, and specialized knowledge services.",
-    tag: "Knowledge process outsourcing",
-  },
-  {
-    number: "09",
     title: "White-label Development",
     description:
       "Expand your delivery capacity with web and software development provided behind your brand.",

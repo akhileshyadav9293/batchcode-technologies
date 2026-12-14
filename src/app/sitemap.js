@@ -5,6 +5,7 @@ export const dynamic = "force-static";
 const routes = [
   "",
   "/services",
+  "/products",
   "/work",
   "/process",
   "/pricing",

@@ -1,4 +1,5 @@
-import { Building2, Eye, HeartHandshake, Sparkles } from "lucide-react";
+import { Building2, Eye, HeartHandshake, Rocket, Sparkles } from "lucide-react";
+
 
 const details = [
   {
@@ -6,23 +7,38 @@ const details = [
     code: "01 / IDENTITY",
     title: "Who we are",
     description:
-      "We are an Indore-based digital product and engineering team working with businesses worldwide. We plan and build websites, e-commerce platforms, web apps, and software around real needs.",
+      <>
+        BatchCode Technologies is a technology-driven web development company based in Indore, Madhya Pradesh, India. <br /> <br /> With over 7 years of experience in the IT and software development industry, our founder brings a strong understanding of technology, digital solutions, and modern business requirements. His professional journey includes working on web development, user interface engineering, responsive applications, API integrations, and business-focused digital products. <br /><br />
+        We believe every business deserves a professional digital presence, regardless of its size or budget.
+      </>,
     note: "Indore, India · Working worldwide",
   },
   {
-    icon: Eye,
+    icon: Rocket,
     code: "02 / DIRECTION",
+    title: "Our mission",
+    description: <>
+      Our mission is to empower businesses with affordable, scalable, and result-oriented digital solutions.<br/><br/>
+
+      We aim to simplify technology for businesses by delivering websites and applications that are visually appealing, easy to use, and built to support long-term growth.
+    </>,
+    note: "Useful technology for everyone",
+  },
+    {
+    icon: Eye,
+    code: "03 / DIRECTION",
     title: "Our vision",
-    description:
-      "We want useful, dependable technology to be a practical advantage for more businesses—reducing friction, serving people well, and growing alongside the teams who use it.",
+    description: <>
+      Our vision is to become a trusted technology partner for businesses worldwide by delivering innovative digital experiences, maintaining high development standards, and building long-term client relationships.
+    </>,
     note: "Useful technology for everyone",
   },
   {
     icon: HeartHandshake,
-    code: "03 / PARTNERSHIP",
+    code: "04 / PARTNERSHIP",
     title: "Why work with us",
     description:
-      "Work directly with the people shaping and building your solution. We keep communication clear, milestones visible, and focus on performance and maintainability from the start.",
+      "At BatchCode Technologies, we believe great technology should solve real business challenges. We combine modern technologies, creative thinking, and a customer-focused approach to deliver reliable digital solutions that help businesses grow and succeed online.",
     note: "Clear communication, end to end",
   },
 ];
@@ -33,10 +49,10 @@ export default function AboutDetails() {
       <div className="container-shell relative z-10">
         <div className="about-story-layout">
           <div className="about-story-intro">
-            <div className="about-story-kicker">
+            {/* <div className="about-story-kicker">
               <Sparkles size={14} aria-hidden="true" />
               <span>A point of view, not a template</span>
-            </div>
+            </div> */}
             <p className="eyebrow mt-7">OUR PURPOSE</p>
             <h2>People first. Technology with a purpose.</h2>
             <p className="about-story-lead">
@@ -72,6 +88,9 @@ export default function AboutDetails() {
             ))}
           </div>
         </div>
+
+        
+
       </div>
     </section>
   );
