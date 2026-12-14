@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUpRight, CheckCircle2, Code2, Layers3 } from "lucide-react";
 import Button from "@/components/ui/Button";
+import { siteData } from "@/data/siteData";
 
 export default function Hero() {
   return (
@@ -46,7 +47,7 @@ export default function Hero() {
                 <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
               </div>
               <div className="rounded-md border border-white/10 bg-white/[0.04] px-12 py-1.5 text-[9px] text-slate-500">
-                yourbusiness.com
+                {siteData.brand}.com
               </div>
               <span className="text-xs text-slate-500">•••</span>
             </div>

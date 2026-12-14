@@ -1,6 +1,6 @@
 import { Manrope, Space_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import Navbar from "@/components/layout/Navbar";
+import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import ScrollEffects from "@/components/effects/ScrollEffects";
 import BackToTop from "@/components/ui/BackToTop";
@@ -78,7 +78,7 @@ export default function RootLayout({ children }) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
         <ScrollEffects />
         <a className="skip-link" href="#main-content">Skip to content</a>
-        <Navbar />
+        <Header />
         {children}
         <Footer />
         <BackToTop />
