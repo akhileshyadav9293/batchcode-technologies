@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import HCaptcha from "@hcaptcha/react-hcaptcha";
-import { MessageCircle, Send } from "lucide-react";
+import { LoaderCircle, MessageCircle, Send } from "lucide-react";
 import Popup from "@/components/ui/Popup";
 import Button from "@/components/ui/Button";
 import { contactFormData, siteData } from "@/data/siteData";
@@ -17,43 +18,164 @@ const initialDetails = {
   details: "",
 };
 
-const fieldClassName =
-  "mt-2 w-full rounded-xl border border-white/10 bg-brand-input/80 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-sky-300/60 focus:ring-2 focus:ring-sky-300/10";
-const hCaptchaSiteKey = "50b2fe65-b00b-4b9e-ad62-3ba471098be2";
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_PATTERN = /^\+?[0-9][0-9\s\-()]{7,19}$/;
+const hCaptchaSiteKey =
+  process.env.NEXT_PUBLIC_HCAPTCHA_SITE_KEY ||
+  "50b2fe65-b00b-4b9e-ad62-3ba471098be2";
+
+const fieldBaseClassName =
+  "mt-2 w-full rounded-xl border bg-brand-input/80 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:ring-2 focus:ring-sky-300/10";
+
+function fieldClassName(hasError) {
+  return `${fieldBaseClassName} ${
+    hasError
+      ? "border-rose-400/50 focus:border-rose-300/70"
+      : "border-white/10 focus:border-sky-300/60"
+  }`;
+}
+
+function validateDetails(details, privacyConsent) {
+  const errors = {};
+  const name = details.name.trim();
+  const email = details.email.trim();
+  const phone = details.phone.trim();
+  const service = details.service;
+  const projectDetails = details.details.trim();
+
+  if (!name) {
+    errors.name = "Please enter your name.";
+  } else if (name.length < 2) {
+    errors.name = "Please enter your full name.";
+  }
+
+  if (!email) {
+    errors.email = "Please enter your work email.";
+  } else if (!EMAIL_PATTERN.test(email)) {
+    errors.email = "Please enter a valid email address.";
+  }
+
+  if (phone && !PHONE_PATTERN.test(phone)) {
+    errors.phone =
+      "Enter a valid phone number with country code, or leave this blank.";
+  }
+
+  if (!service) {
+    errors.service = "Please select the service you need.";
+  }
+
+  if (!projectDetails) {
+    errors.details = "Please describe your project.";
+  } else if (projectDetails.length < 20) {
+    errors.details = "Please add at least 20 characters so we can help properly.";
+  }
+
+  if (!privacyConsent) {
+    errors.privacy =
+      "Please confirm you agree to be contacted about this enquiry.";
+  }
+
+  return errors;
+}
+
+function buildEnquiryMessage(details) {
+  return [
+    `Hi ${siteData.brand}, I would like to discuss a project.`,
+    `Name: ${details.name.trim() || "Not provided"}`,
+    `Email: ${details.email.trim() || "Not provided"}`,
+    `Phone: ${details.phone.trim() || "Not provided"}`,
+    `Required service: ${details.service || "Not provided"}`,
+    `Approximate budget: ${details.budget || "Not provided"}`,
+    `Project timeline: ${details.timeline || "Not provided"}`,
+    `Project description: ${details.details.trim() || "Not provided"}`,
+  ].join("\n");
+}
 
 export default function ContactForm() {
   const [details, setDetails] = useState(initialDetails);
+  const [fieldErrors, setFieldErrors] = useState({});
+  const [touched, setTouched] = useState({});
+  const [privacyConsent, setPrivacyConsent] = useState(false);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
-  const [whatsappUrl, setWhatsappUrl] = useState("");
+  const [successWhatsappUrl, setSuccessWhatsappUrl] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submissionError, setSubmissionError] = useState("");
-  const [result, setResult] = useState("");
+  const [statusMessage, setStatusMessage] = useState("");
   const [captchaToken, setCaptchaToken] = useState("");
   const captchaRef = useRef(null);
+  const submitLockRef = useRef(false);
 
-  const updateField = (field, value) => {
-    setDetails((current) => ({ ...current, [field]: value }));
-    setIsPopupOpen(false);
-    setWhatsappUrl("");
-    setSubmissionError("");
-    setResult("");
-    setCaptchaToken("");
-  };
+  const whatsappUrl = useMemo(() => {
+    return `https://wa.me/${siteData.whatsappNumber}?text=${encodeURIComponent(
+      buildEnquiryMessage(details),
+    )}`;
+  }, [details]);
 
   const completedFields = [
-    details.name.trim().length > 0,
-    details.email.trim().length > 0,
+    details.name.trim().length > 1,
+    EMAIL_PATTERN.test(details.email.trim()),
     details.service.length > 0,
     details.details.trim().length >= 20,
   ].filter(Boolean).length;
   const completion = completedFields * 25;
 
+  const updateField = (field, value) => {
+    setDetails((current) => ({ ...current, [field]: value }));
+    setSubmissionError("");
+    setStatusMessage("");
+    setFieldErrors((current) => {
+      if (!current[field]) return current;
+      const next = { ...current };
+      delete next[field];
+      return next;
+    });
+  };
+
+  const markTouched = (field) => {
+    setTouched((current) => ({ ...current, [field]: true }));
+  };
+
+  const showError = (field) => Boolean(touched[field] && fieldErrors[field]);
+
+  const handleBlur = (field) => {
+    markTouched(field);
+    const nextErrors = validateDetails(
+      { ...details },
+      privacyConsent,
+    );
+    setFieldErrors((current) => ({
+      ...current,
+      [field]: nextErrors[field],
+    }));
+  };
+
   const handleSubmit = async (event) => {
     event.preventDefault();
-    if (isSubmitting) return;
+
+    if (isSubmitting || submitLockRef.current) return;
+
+    const validationErrors = validateDetails(details, privacyConsent);
+    setFieldErrors(validationErrors);
+    setTouched({
+      name: true,
+      email: true,
+      phone: true,
+      service: true,
+      details: true,
+      privacy: true,
+    });
+
+    if (Object.keys(validationErrors).length > 0) {
+      setSubmissionError("Please fix the highlighted fields and try again.");
+      setStatusMessage("");
+      return;
+    }
 
     if (!captchaToken) {
-      setSubmissionError("Please complete the hCaptcha check before sending your enquiry.");
+      setSubmissionError(
+        "Please complete the hCaptcha check before sending your enquiry.",
+      );
+      setStatusMessage("");
       return;
     }
 
@@ -66,29 +188,37 @@ export default function ContactForm() {
       setSubmissionError(
         "Local previews don't deliver enquiries. Please submit from the published site. Your details are still here.",
       );
+      setStatusMessage("");
       return;
     }
 
     const formData = new FormData(event.target);
     formData.set("access_key", siteData.web3FormsAccessKey);
-    formData.set("subject", `New project enquiry from ${details.name.trim() || "website visitor"}`);
+    formData.set(
+      "subject",
+      `New project enquiry from ${details.name.trim() || "website visitor"}`,
+    );
     formData.set("from_name", siteData.brand);
     formData.set("replyto", details.email.trim());
     formData.set("h-captcha-response", captchaToken);
+    formData.set(
+      "message",
+      [
+        `New project enquiry for ${siteData.brand}`,
+        `Name: ${details.name.trim()}`,
+        `Email: ${details.email.trim()}`,
+        `Phone: ${details.phone.trim() || "Not provided"}`,
+        `Required service: ${details.service}`,
+        `Approximate budget: ${details.budget || "Not provided"}`,
+        `Project timeline: ${details.timeline || "Not provided"}`,
+        `Project description: ${details.details.trim()}`,
+      ].join("\n"),
+    );
 
-    const message = [
-      `New project enquiry for ${siteData.brand}`,
-      `Name: ${details.name.trim()}`,
-      `Email: ${details.email.trim()}`,
-      `Phone: ${details.phone.trim() || "Not provided"}`,
-      `Project type: ${details.service}`,
-      `Approximate budget: ${details.budget || "Not provided"}`,
-      `Preferred start: ${details.timeline || "Not provided"}`,
-      `Project details: ${details.details.trim()}`,
-    ].join("\n");
     setSubmissionError("");
-    setResult("Sending....");
+    setStatusMessage("Sending your enquiry...");
     setIsSubmitting(true);
+    submitLockRef.current = true;
 
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
@@ -99,33 +229,35 @@ export default function ContactForm() {
 
       if (!response.ok || !result.success) {
         throw new Error(
-          result.message || `The submission request returned ${response.status} ${response.statusText}.`,
+          result.message ||
+            `The submission request returned ${response.status} ${response.statusText}.`,
         );
       }
 
-      setWhatsappUrl(
-        `https://wa.me/${siteData.whatsappNumber}?text=${encodeURIComponent(message)}`,
-      );
+      setSuccessWhatsappUrl(whatsappUrl);
       setDetails(initialDetails);
+      setPrivacyConsent(false);
+      setTouched({});
+      setFieldErrors({});
       event.target.reset();
       setCaptchaToken("");
       captchaRef.current?.resetCaptcha();
-      setResult("Form Submitted Successfully");
+      setStatusMessage("Enquiry sent successfully.");
       setIsPopupOpen(true);
     } catch (error) {
       console.error("Contact form submission failed.", error);
-      const reason = error instanceof Error ? ` ${error.message}` : "";
-      setResult("Error");
+      setStatusMessage("");
       setSubmissionError(
-        `We couldn't send your enquiry.${reason} Please try again later. Your details are still here.`,
+        "We couldn't send your enquiry right now. Please try again in a moment, or contact us on WhatsApp. Your details are still here.",
       );
     } finally {
       setIsSubmitting(false);
+      submitLockRef.current = false;
     }
   };
 
   return (
-    <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-brand-panel/90 via-brand-surface to-brand-card-deep p-6 shadow-2xl shadow-black/20 sm:p-8 lg:p-10">
+    <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-brand-panel/90 via-brand-surface to-brand-card-deep p-5 shadow-2xl shadow-black/20 sm:p-8 lg:p-10">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="eyebrow">PROJECT ENQUIRY</p>
@@ -167,8 +299,14 @@ export default function ContactForm() {
         action="/"
         encType="application/x-www-form-urlencoded"
         onSubmit={handleSubmit}
+        noValidate
+        aria-busy={isSubmitting}
       >
-        <input type="hidden" name="access_key" value={siteData.web3FormsAccessKey} />
+        <input
+          type="hidden"
+          name="access_key"
+          value={siteData.web3FormsAccessKey}
+        />
         <input
           type="hidden"
           name="subject"
@@ -181,66 +319,114 @@ export default function ContactForm() {
           autoComplete="off"
           aria-hidden="true"
         />
+
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
-            <label className="text-xs font-semibold text-slate-200" htmlFor="contact-name">
+            <label
+              className="text-xs font-semibold text-slate-200"
+              htmlFor="contact-name"
+            >
               Your name <span className="text-sky-300">*</span>
             </label>
             <input
-              className={fieldClassName}
+              className={fieldClassName(showError("name"))}
               id="contact-name"
               name="name"
               autoComplete="name"
               placeholder="e.g. Alex Morgan"
               required
+              aria-invalid={showError("name")}
+              aria-describedby={showError("name") ? "contact-name-error" : undefined}
               value={details.name}
+              disabled={isSubmitting}
+              onBlur={() => handleBlur("name")}
               onChange={(event) => updateField("name", event.target.value)}
             />
+            {showError("name") ? (
+              <p id="contact-name-error" className="mt-2 text-xs text-rose-300" role="alert">
+                {fieldErrors.name}
+              </p>
+            ) : null}
           </div>
           <div>
-            <label className="text-xs font-semibold text-slate-200" htmlFor="contact-email">
+            <label
+              className="text-xs font-semibold text-slate-200"
+              htmlFor="contact-email"
+            >
               Work email <span className="text-sky-300">*</span>
             </label>
             <input
-              className={fieldClassName}
+              className={fieldClassName(showError("email"))}
               id="contact-email"
               name="email"
               type="email"
+              inputMode="email"
               autoComplete="email"
               placeholder="you@company.com"
               required
+              aria-invalid={showError("email")}
+              aria-describedby={showError("email") ? "contact-email-error" : undefined}
               value={details.email}
+              disabled={isSubmitting}
+              onBlur={() => handleBlur("email")}
               onChange={(event) => updateField("email", event.target.value)}
             />
+            {showError("email") ? (
+              <p id="contact-email-error" className="mt-2 text-xs text-rose-300" role="alert">
+                {fieldErrors.email}
+              </p>
+            ) : null}
           </div>
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
-            <label className="text-xs font-semibold text-slate-200" htmlFor="contact-phone">
+            <label
+              className="text-xs font-semibold text-slate-200"
+              htmlFor="contact-phone"
+            >
               Phone number <span className="text-slate-500">(optional)</span>
             </label>
             <input
-              className={fieldClassName}
+              className={fieldClassName(showError("phone"))}
               id="contact-phone"
               name="phone"
               type="tel"
+              inputMode="tel"
               autoComplete="tel"
               placeholder="+91 98765 43210"
+              aria-invalid={showError("phone")}
+              aria-describedby={showError("phone") ? "contact-phone-error" : undefined}
               value={details.phone}
+              disabled={isSubmitting}
+              onBlur={() => handleBlur("phone")}
               onChange={(event) => updateField("phone", event.target.value)}
             />
+            {showError("phone") ? (
+              <p id="contact-phone-error" className="mt-2 text-xs text-rose-300" role="alert">
+                {fieldErrors.phone}
+              </p>
+            ) : null}
           </div>
           <div>
-            <label className="text-xs font-semibold text-slate-200" htmlFor="contact-service">
-              What do you need? <span className="text-sky-300">*</span>
+            <label
+              className="text-xs font-semibold text-slate-200"
+              htmlFor="contact-service"
+            >
+              Required service <span className="text-sky-300">*</span>
             </label>
             <select
-              className={fieldClassName}
+              className={fieldClassName(showError("service"))}
               id="contact-service"
               name="service"
               required
+              aria-invalid={showError("service")}
+              aria-describedby={
+                showError("service") ? "contact-service-error" : undefined
+              }
               value={details.service}
+              disabled={isSubmitting}
+              onBlur={() => handleBlur("service")}
               onChange={(event) => updateField("service", event.target.value)}
             >
               <option className="bg-brand-surface" value="" disabled>
@@ -256,45 +442,62 @@ export default function ContactForm() {
                 </option>
               ))}
             </select>
+            {showError("service") ? (
+              <p
+                id="contact-service-error"
+                className="mt-2 text-xs text-rose-300"
+                role="alert"
+              >
+                {fieldErrors.service}
+              </p>
+            ) : null}
           </div>
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
-            <label className="text-xs font-semibold text-slate-200" htmlFor="contact-budget">
+            <label
+              className="text-xs font-semibold text-slate-200"
+              htmlFor="contact-budget"
+            >
               Approximate budget <span className="text-slate-500">(optional)</span>
             </label>
             <select
-              className={fieldClassName}
+              className={fieldClassName(false)}
               id="contact-budget"
               name="budget"
               value={details.budget}
+              disabled={isSubmitting}
               onChange={(event) => updateField("budget", event.target.value)}
             >
-              <option className="bg-brand-surface" value="">Select a range</option>
+              <option className="bg-brand-surface" value="">
+                Select a range
+              </option>
               {contactFormData.budgets.map((budget) => (
-                <option
-                  className="bg-brand-surface"
-                  value={budget}
-                  key={budget}
-                >
+                <option className="bg-brand-surface" value={budget} key={budget}>
                   {budget}
                 </option>
               ))}
             </select>
           </div>
           <div>
-            <label className="text-xs font-semibold text-slate-200" htmlFor="contact-timeline">
-              When would you like to start? <span className="text-slate-500">(optional)</span>
+            <label
+              className="text-xs font-semibold text-slate-200"
+              htmlFor="contact-timeline"
+            >
+              Project timeline <span className="text-slate-500">(optional)</span>
             </label>
             <select
-              className={fieldClassName}
+              className={fieldClassName(false)}
               id="contact-timeline"
               name="timeline"
               value={details.timeline}
+              disabled={isSubmitting}
               onChange={(event) => updateField("timeline", event.target.value)}
             >
-              <option className="bg-brand-surface" value="">Choose a timeline</option>
+              <option className="bg-brand-surface" value="">
+                Choose a timeline
+              </option>
               {contactFormData.timelines.map((timeline) => (
                 <option
                   className="bg-brand-surface"
@@ -309,25 +512,49 @@ export default function ContactForm() {
         </div>
 
         <div>
-          <label className="text-xs font-semibold text-slate-200" htmlFor="contact-details">
-            What are you looking to build? <span className="text-sky-300">*</span>
+          <label
+            className="text-xs font-semibold text-slate-200"
+            htmlFor="contact-details"
+          >
+            Project description <span className="text-sky-300">*</span>
           </label>
           <textarea
-            className={`${fieldClassName} min-h-32 resize-y`}
+            className={`${fieldClassName(showError("details"))} min-h-32 resize-y`}
             id="contact-details"
             name="details"
             placeholder="Tell us about your goals, audience, or any features you have in mind (at least 20 characters)."
             required
             minLength={20}
+            aria-invalid={showError("details")}
+            aria-describedby={
+              showError("details")
+                ? "contact-details-error contact-details-count"
+                : "contact-details-count"
+            }
             value={details.details}
+            disabled={isSubmitting}
+            onBlur={() => handleBlur("details")}
             onChange={(event) => updateField("details", event.target.value)}
           />
-          <p className="mt-2 text-right text-xs text-slate-500">
-            {details.details.length} characters
-          </p>
+          <div className="mt-2 flex flex-wrap items-start justify-between gap-2">
+            {showError("details") ? (
+              <p
+                id="contact-details-error"
+                className="text-xs text-rose-300"
+                role="alert"
+              >
+                {fieldErrors.details}
+              </p>
+            ) : (
+              <span />
+            )}
+            <p id="contact-details-count" className="text-xs text-slate-500">
+              {details.details.length} characters
+            </p>
+          </div>
         </div>
 
-        <div className="overflow-hidden rounded-xl">
+        <div className="overflow-x-auto rounded-xl">
           <HCaptcha
             ref={captchaRef}
             sitekey={hCaptchaSiteKey}
@@ -338,28 +565,101 @@ export default function ContactForm() {
           />
         </div>
 
-        <div className="flex flex-col gap-4 pt-1 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs leading-5 text-slate-500">
-            Your enquiry will be sent securely. You can also continue on WhatsApp.
-          </p>
-          <Button className="shrink-0" type="submit" disabled={isSubmitting}>
-            {isSubmitting ? "Sending enquiry..." : "Send enquiry"}
-            <Send size={16} />
-          </Button>
+        <div>
+          <label className="flex items-start gap-3 text-sm leading-6 text-slate-400">
+            <input
+              className="mt-1 h-4 w-4 shrink-0 rounded border-white/20 bg-brand-input text-sky-400 focus:ring-sky-300/30"
+              type="checkbox"
+              name="privacy_consent"
+              checked={privacyConsent}
+              disabled={isSubmitting}
+              aria-invalid={showError("privacy")}
+              aria-describedby={
+                showError("privacy") ? "contact-privacy-error" : undefined
+              }
+              onChange={(event) => {
+                setPrivacyConsent(event.target.checked);
+                setSubmissionError("");
+                setFieldErrors((current) => {
+                  if (!current.privacy) return current;
+                  const next = { ...current };
+                  delete next.privacy;
+                  return next;
+                });
+                setTouched((current) => ({ ...current, privacy: true }));
+              }}
+            />
+            <span>
+              I agree to be contacted about this enquiry and understand how{" "}
+              <Link
+                href="/privacy-policy"
+                className="text-sky-300 underline-offset-2 hover:text-sky-200 hover:underline"
+              >
+                BatchCode Technologies handles personal information
+              </Link>
+              .
+            </span>
+          </label>
+          {showError("privacy") ? (
+            <p
+              id="contact-privacy-error"
+              className="mt-2 text-xs text-rose-300"
+              role="alert"
+            >
+              {fieldErrors.privacy}
+            </p>
+          ) : null}
         </div>
-        {submissionError && (
-          <p className="text-sm text-rose-300" role="alert">
+
+        <div className="flex flex-col gap-3 pt-1">
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Button
+              className="w-full sm:w-auto"
+              type="submit"
+              disabled={isSubmitting}
+              aria-disabled={isSubmitting}
+            >
+              {isSubmitting ? (
+                <>
+                  <LoaderCircle size={16} className="animate-spin" />
+                  Sending enquiry...
+                </>
+              ) : (
+                <>
+                  Send enquiry <Send size={16} />
+                </>
+              )}
+            </Button>
+            <Button
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="secondary"
+              className="w-full sm:w-auto"
+            >
+              WhatsApp enquiry <MessageCircle size={16} />
+            </Button>
+          </div>
+          <p className="text-xs leading-5 text-slate-500">
+            Prefer WhatsApp? Use the button above for a prefilled enquiry
+            message. Form submissions are delivered only after Web3Forms
+            confirms success.
+          </p>
+        </div>
+
+        {submissionError ? (
+          <p className="rounded-xl border border-rose-300/20 bg-rose-300/10 px-4 py-3 text-sm text-rose-200" role="alert">
             {submissionError}
           </p>
-        )}
-        {result && (
+        ) : null}
+        {statusMessage && !submissionError ? (
           <p
-            className={`text-sm ${result === "Error" ? "text-rose-300" : "text-slate-300"}`}
+            className="rounded-xl border border-sky-300/20 bg-sky-300/10 px-4 py-3 text-sm text-sky-100"
             role="status"
           >
-            {result}
+            {statusMessage}
           </p>
-        )}
+        ) : null}
       </form>
 
       <Popup
@@ -377,27 +677,26 @@ export default function ContactForm() {
               Our team will carefully review your project details, budget, and
               timeline. We&apos;ll get in touch with you soon to discuss the
               next steps and explore how{" "}
-              <strong className="font-display text-white">{siteData.brand}</strong>{" "}
+              <strong className="font-display text-white">
+                {siteData.brand}
+              </strong>{" "}
               can bring your vision to life.
             </p>
           </>
         }
       >
         <div className="flex flex-col justify-center gap-3 sm:flex-row">
-          {whatsappUrl && (
+          {(successWhatsappUrl || whatsappUrl) && (
             <Button
               variant="secondary"
-              href={whatsappUrl}
+              href={successWhatsappUrl || whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
             >
               Continue on WhatsApp <MessageCircle size={16} />
             </Button>
           )}
-          <Button
-            type="button"
-            onClick={() => setIsPopupOpen(false)}
-          >
+          <Button type="button" onClick={() => setIsPopupOpen(false)}>
             Got it
           </Button>
         </div>
