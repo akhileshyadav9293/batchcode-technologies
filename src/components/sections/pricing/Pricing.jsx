@@ -26,7 +26,7 @@ export default function Pricing() {
                     priceUsd={item.priceUsd}
                   />
                 </div>
-                <p className="mt-2 text-xs text-slate-500">Starting prices · INR primary · USD also available · final quote after scope</p>
+                <p className="mt-2 text-xs text-slate-400">Starting prices · INR primary · USD also available · final quote after scope</p>
                 <Button href="/contact" variant={item.featured ? "primary" : "secondary"} className="mt-7 w-full">
                   {item.ctaLabel || "Discuss this plan"} <ArrowUpRight size={16} />
                 </Button>
@@ -43,7 +43,7 @@ export default function Pricing() {
             );
           })}
         </div>
-        <p className="mt-6 text-xs leading-6 text-slate-500">Prices are indicative starting rates in INR and USD. INR is primary; USD is shown for international clients. Domain, hosting, paid themes, premium plugins, payment gateway fees and third-party services are not included unless agreed in writing.</p>
+        <p className="mt-6 text-xs leading-6 text-slate-400">Prices are indicative starting rates in INR and USD. INR is primary; USD is shown for international clients. Domain, hosting, paid themes, premium plugins, payment gateway fees and third-party services are not included unless agreed in writing.</p>
       </div>
     </section>
   );

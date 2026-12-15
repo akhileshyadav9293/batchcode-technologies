@@ -4,6 +4,8 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import ScrollEffects from "@/components/effects/ScrollEffects";
 import BackToTop from "@/components/ui/BackToTop";
+import JsonLd from "@/components/seo/JsonLd";
+import { getRootStructuredData } from "@/lib/seo";
 import { siteData } from "@/data/siteData";
 import "./globals.css";
 
@@ -27,55 +29,53 @@ export const metadata = {
   },
   icons: { icon: "/assets/logo/batchcode-favicon.ico" },
   title: {
-    default: `${siteData.brand} | Web & Software Development`,
+    default: `${siteData.brand} | Web Development Company in Indore`,
     template: `%s | ${siteData.brand}`,
   },
   description:
-    "BatchCode Technologies designs and builds high-performance websites, e-commerce stores and custom software for growing businesses.",
+    "Web development company in Indore, India offering website development services, React.js frontend, e-commerce stores and custom web applications.",
   keywords: [
-    "web development",
-    "software development",
-    "custom web applications",
-    "e-commerce development",
-    "website design",
-    "technology company India",
+    "Web Development Company in Indore",
+    "Website Development Services",
+    "React.js Development",
+    "E-commerce Website Development",
+    "Custom Web Application Development",
+    "Frontend Development Services",
+    "SaaS Software Development",
+    "App Development",
   ],
   openGraph: {
-    title: siteData.brand,
+    title: `${siteData.brand} | Web Development Company in Indore`,
     description:
-      "Websites, e-commerce and custom software engineered for growing businesses.",
+      "Website development services, React.js frontend, e-commerce stores and custom web applications from Indore, India.",
+    url: siteData.siteUrl,
     type: "website",
     locale: "en_IN",
     siteName: siteData.brand,
+    images: [
+      {
+        url: "/assets/logo/batchcode-app-icon-1024.png",
+        width: 1024,
+        height: 1024,
+        alt: `${siteData.brand} emblem`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary",
+    title: `${siteData.brand} | Web Development Company in Indore`,
+    description:
+      "Website development services, React.js frontend, e-commerce stores and custom web applications from Indore, India.",
+    images: ["/assets/logo/batchcode-app-icon-1024.png"],
   },
   robots: { index: true, follow: true },
-};
-
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: siteData.brand,
-  url: siteData.siteUrl,
-  email: siteData.email,
-  areaServed: "Worldwide",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Indore",
-    addressCountry: "IN",
-  },
-  serviceType: [
-    "Website design",
-    "Web development",
-    "Software development",
-    "E-commerce development",
-  ],
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={`${manrope.variable} ${spaceGrotesk.variable}`}>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
+        <JsonLd data={getRootStructuredData()} />
         <ScrollEffects />
         <a className="skip-link" href="#main-content">Skip to content</a>
         <Header />

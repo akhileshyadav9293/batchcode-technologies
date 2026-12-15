@@ -11,8 +11,8 @@ const clarityItems = [
     text: "Paid themes, premium plugins and licence renewals are separate costs when a project needs them. We will flag these before purchase.",
   },
   {
-    title: "Third-party services and payment gateways",
-    text: "Payment gateway fees, SMS, email tools, maps APIs and similar third-party services are charged by those providers and sit outside package pricing.",
+    title: "Third-party service subscriptions & gateways",
+    text: "Payment gateway fees, SMS, email subscriptions, maps APIs and similar third-party services are billed by those providers and sit outside package pricing.",
   },
   {
     title: "Additional pages or custom features",

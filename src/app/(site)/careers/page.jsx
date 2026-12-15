@@ -1,16 +1,24 @@
 import { Briefcase } from "lucide-react";
 import PageIntro from "@/components/sections/common/PageIntro";
+import JsonLd from "@/components/seo/JsonLd";
 import { siteData } from "@/data/siteData";
+import { createPageMetadata, getBreadcrumbStructuredData } from "@/lib/seo";
 
-export const metadata = {
-  title: "Careers",
-  description: `Explore career opportunities at ${siteData.brand}. Check this page for current openings.`,
-  alternates: { canonical: "/careers" },
-};
+export const metadata = createPageMetadata({
+  title: "Careers in Web & Software Development",
+  description: `Explore web development and software engineering career updates at ${siteData.brand} in Indore, India.`,
+  path: "/careers",
+});
+
+const breadcrumbSchema = getBreadcrumbStructuredData([
+  { name: "Home", path: "/" },
+  { name: "Careers", path: "/careers" },
+]);
 
 export default function CareersPage() {
   return (
     <main id="main-content">
+      <JsonLd data={breadcrumbSchema} />
       <PageIntro
         eyebrow="CAREERS"
         title="Build thoughtful technology with us."

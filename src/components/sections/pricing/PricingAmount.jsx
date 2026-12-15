@@ -30,7 +30,7 @@ export default function PricingAmount({
     <div>
       <div className="flex flex-wrap items-end gap-x-3 gap-y-1">
         <p className={titleClass}>{priceInr}</p>
-        <p className="pb-1 text-sm font-bold uppercase tracking-[0.14em] text-slate-500">
+        <p className="pb-1 text-sm font-bold uppercase tracking-[0.14em] text-slate-400">
           INR
         </p>
       </div>

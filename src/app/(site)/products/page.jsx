@@ -1,16 +1,24 @@
 import { Sparkles } from "lucide-react";
 import PageIntro from "@/components/sections/common/PageIntro";
+import JsonLd from "@/components/seo/JsonLd";
 import { siteData } from "@/data/siteData";
+import { createPageMetadata, getBreadcrumbStructuredData } from "@/lib/seo";
 
-export const metadata = {
-  title: "Products",
-  description: `Discover upcoming digital products from ${siteData.brand}.`,
-  alternates: { canonical: "/products" },
-};
+export const metadata = createPageMetadata({
+  title: "Digital Products & Software Solutions",
+  description: `Discover upcoming digital products and web software tools in development at ${siteData.brand}.`,
+  path: "/products",
+});
+
+const breadcrumbSchema = getBreadcrumbStructuredData([
+  { name: "Home", path: "/" },
+  { name: "Products", path: "/products" },
+]);
 
 export default function ProductsPage() {
   return (
     <main id="main-content">
+      <JsonLd data={breadcrumbSchema} />
       <PageIntro
         eyebrow="OUR PRODUCTS"
         title="New digital products are on the way."

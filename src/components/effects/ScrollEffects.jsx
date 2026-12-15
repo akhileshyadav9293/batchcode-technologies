@@ -1,12 +1,34 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 
 export default function ScrollEffects() {
+  const pathname = usePathname();
+
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion || !("IntersectionObserver" in window)) return;
+
     let observer = null;
-    if (!reducedMotion && "IntersectionObserver" in window) {
+    const rafId = requestAnimationFrame(() => {
+      const main = document.querySelector("main");
+      if (!main) return;
+
+      const elements = Array.from(
+        main.querySelectorAll(
+          "section:not(.page-intro) > .container-shell, article, .service-card, .project-card",
+        ),
+      );
+      const viewportThreshold = window.innerHeight * 1.1;
+      const targets = elements.filter(
+        (element) =>
+          !element.classList.contains("is-revealed") &&
+          element.getBoundingClientRect().top >= viewportThreshold,
+      );
+
+      if (!targets.length) return;
+
       observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
@@ -18,31 +40,26 @@ export default function ScrollEffects() {
         },
         { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
       );
-    }
 
-    const enhancePage = () => {
-      const main = document.querySelector("main");
-      if (!main) return;
-
-      main.querySelectorAll(
-        "section > .container-shell, .page-intro > .container-shell, article, .service-card, .project-card",
-      ).forEach((element, index) => {
+      targets.forEach((element, index) => {
         if (!element.classList.contains("scroll-reveal")) {
           element.classList.add("scroll-reveal");
           element.style.setProperty("--reveal-delay", `${Math.min(index % 4, 3) * 80}ms`);
         }
-        if (reducedMotion || !observer) {
-          element.classList.add("is-revealed");
-        } else if (!element.classList.contains("is-revealed")) {
-          observer.observe(element);
-        }
+        observer.observe(element);
       });
+    });
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      observer?.disconnect();
     };
+  }, [pathname]);
 
-    enhancePage();
-
-    const mutationObserver = new MutationObserver(enhancePage);
-    mutationObserver.observe(document.body, { childList: true, subtree: true });
+  useEffect(() => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+    if (reducedMotion || !finePointer) return;
 
     let frame = 0;
     const handlePointerMove = (event) => {
@@ -54,10 +71,7 @@ export default function ScrollEffects() {
     };
 
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
-
     return () => {
-      mutationObserver.disconnect();
-      observer?.disconnect();
       window.removeEventListener("pointermove", handlePointerMove);
       cancelAnimationFrame(frame);
     };

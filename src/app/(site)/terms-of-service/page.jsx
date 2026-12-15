@@ -1,11 +1,18 @@
 import LegalPage from "@/app/pages/LegalPage";
+import JsonLd from "@/components/seo/JsonLd";
 import { siteData } from "@/data/siteData";
+import { createPageMetadata, getBreadcrumbStructuredData } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = createPageMetadata({
   title: "Terms of Service",
   description: `Read the terms that apply when you access and use the ${siteData.brand} website.`,
-  alternates: { canonical: "/terms-of-service" },
-};
+  path: "/terms-of-service",
+});
+
+const breadcrumbSchema = getBreadcrumbStructuredData([
+  { name: "Home", path: "/" },
+  { name: "Terms of Service", path: "/terms-of-service" },
+]);
 
 const sections = [
   {
@@ -61,11 +68,14 @@ const sections = [
 
 export default function TermsOfServicePage() {
   return (
-    <LegalPage
-      eyebrow="TERMS OF SERVICE"
-      title="A clear foundation for using our site."
-      description={`These terms explain the basic rules for using the ${siteData.brand} website. Project work is covered by a separate written agreement.`}
-      sections={sections}
-    />
+    <>
+      <JsonLd data={breadcrumbSchema} />
+      <LegalPage
+        eyebrow="TERMS OF SERVICE"
+        title="A clear foundation for using our site."
+        description={`These terms explain the basic rules for using the ${siteData.brand} website. Project work is covered by a separate written agreement.`}
+        sections={sections}
+      />
+    </>
   );
 }

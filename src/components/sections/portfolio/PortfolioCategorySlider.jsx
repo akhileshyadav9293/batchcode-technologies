@@ -9,6 +9,7 @@ export default function PortfolioCategorySlider({
   categories,
   activeCategory,
   onCategoryChange,
+  categoryLabels = {},
 }) {
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: "start",
@@ -84,7 +85,7 @@ export default function PortfolioCategorySlider({
                 variant={activeCategory === category ? "primary" : "secondary"}
                 className="!min-h-10 !whitespace-nowrap !px-4 !py-2 !text-xs cursor-pointer"
               >
-                {category}
+                {categoryLabels[category] || category}
               </Button>
             </div>
           ))}
