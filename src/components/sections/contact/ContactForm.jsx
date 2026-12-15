@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import HCaptcha from "@hcaptcha/react-hcaptcha";
 import { LoaderCircle, MessageCircle, Send } from "lucide-react";
 import Popup from "@/components/ui/Popup";
@@ -92,6 +93,7 @@ function buildEnquiryMessage(details) {
 }
 
 export default function ContactForm() {
+  const searchParams = useSearchParams();
   const [details, setDetails] = useState(initialDetails);
   const [fieldErrors, setFieldErrors] = useState({});
   const [touched, setTouched] = useState({});
@@ -104,6 +106,22 @@ export default function ContactForm() {
   const [captchaToken, setCaptchaToken] = useState("");
   const captchaRef = useRef(null);
   const submitLockRef = useRef(false);
+  const requestedService = searchParams.get("service")?.trim() ?? "";
+  const prefilledService =
+    contactFormData.projectTypes.find(
+      (projectType) =>
+        projectType.toLowerCase() === requestedService.toLowerCase(),
+    ) ?? "";
+
+  useEffect(() => {
+    if (!prefilledService) return;
+
+    setDetails((current) =>
+      current.service === prefilledService
+        ? current
+        : { ...current, service: prefilledService },
+    );
+  }, [prefilledService]);
 
   const whatsappUrl = useMemo(() => {
     return `https://wa.me/${siteData.whatsappNumber}?text=${encodeURIComponent(
@@ -166,7 +184,7 @@ export default function ContactForm() {
     });
 
     if (Object.keys(validationErrors).length > 0) {
-      setSubmissionError("Please fix the highlighted fields and try again.");
+      setSubmissionError("Please fill the highlighted fields and try again.");
       setStatusMessage("");
       return;
     }

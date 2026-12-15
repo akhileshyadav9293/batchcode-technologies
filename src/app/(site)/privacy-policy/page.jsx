@@ -1,11 +1,18 @@
 import LegalPage from "@/app/pages/LegalPage";
+import JsonLd from "@/components/seo/JsonLd";
 import { siteData } from "@/data/siteData";
+import { createPageMetadata, getBreadcrumbStructuredData } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = createPageMetadata({
   title: "Privacy Policy",
   description: `Learn how ${siteData.brand} collects, uses, and protects information when you visit our website or contact us.`,
-  alternates: { canonical: "/privacy-policy" },
-};
+  path: "/privacy-policy",
+});
+
+const breadcrumbSchema = getBreadcrumbStructuredData([
+  { name: "Home", path: "/" },
+  { name: "Privacy Policy", path: "/privacy-policy" },
+]);
 
 const sections = [
   {
@@ -75,11 +82,14 @@ const sections = [
 
 export default function PrivacyPolicyPage() {
   return (
-    <LegalPage
-      eyebrow="PRIVACY POLICY"
-      title="Your information deserves thoughtful care."
-      description={`A clear overview of the information ${siteData.brand} handles when you use our website or get in touch.`}
-      sections={sections}
-    />
+    <>
+      <JsonLd data={breadcrumbSchema} />
+      <LegalPage
+        eyebrow="PRIVACY POLICY"
+        title="Your information deserves thoughtful care."
+        description={`A clear overview of the information ${siteData.brand} handles when you use our website or get in touch.`}
+        sections={sections}
+      />
+    </>
   );
 }

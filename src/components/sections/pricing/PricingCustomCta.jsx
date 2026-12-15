@@ -10,8 +10,8 @@ export default function PricingCustomCta() {
   return (
     <section className="section-padding border-t border-white/6">
       <div className="container-shell">
-        <div className="contact-followup-panel rounded-[32px] border border-sky-300/15 p-6 sm:p-10 lg:p-12">
-          <div className="grid gap-8 lg:grid-cols-[1.2fr_.8fr] lg:items-center">
+        <div className="contact-followup-panel rounded-4xl border border-sky-300/15 p-6 sm:p-10 lg:p-12">
+          <div className="grid gap-4 lg:grid-cols-[1.2fr_.8fr] lg:items-center">
             <div>
               <p className="eyebrow">CUSTOM PROJECT</p>
               <h2 className="mt-4 max-w-2xl font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">

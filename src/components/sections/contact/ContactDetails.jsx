@@ -20,12 +20,18 @@ export default function ContactDetails({ whatsapp, showAction = true }) {
           <Mail className="mt-1 shrink-0 text-sky-300" size={18} />
           <div className="min-w-0">
             <p className="text-xs text-slate-500">Email</p>
-            <a
-              className="mt-1 block break-all text-sm text-white hover:text-sky-300"
-              href={`mailto:${siteData.email}`}
-            >
-              {siteData.email}
-            </a>
+            <div className="mt-1 space-y-2">
+              {siteData.emails.map(({ label, address }) => (
+                <a
+                  className="block break-all text-sm text-white hover:text-sky-300"
+                  href={`mailto:${address}`}
+                  key={address}
+                >
+                  <span className="mr-2 text-xs text-slate-500 min-w-12 inline-block">{label}</span>
+                  {address}
+                </a>
+              ))}
+            </div>
           </div>
         </div>
         <div className="flex gap-3">

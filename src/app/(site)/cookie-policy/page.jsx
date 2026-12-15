@@ -1,11 +1,18 @@
 import LegalPage from "@/app/pages/LegalPage";
+import JsonLd from "@/components/seo/JsonLd";
 import { siteData } from "@/data/siteData";
+import { createPageMetadata, getBreadcrumbStructuredData } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = createPageMetadata({
   title: "Cookie Policy",
   description: `Understand how cookies and similar technologies may be used on the ${siteData.brand} website.`,
-  alternates: { canonical: "/cookie-policy" },
-};
+  path: "/cookie-policy",
+});
+
+const breadcrumbSchema = getBreadcrumbStructuredData([
+  { name: "Home", path: "/" },
+  { name: "Cookie Policy", path: "/cookie-policy" },
+]);
 
 const sections = [
   {
@@ -39,11 +46,14 @@ const sections = [
 
 export default function CookiePolicyPage() {
   return (
-    <LegalPage
-      eyebrow="COOKIE POLICY"
-      title="A more transparent browsing experience."
-      description="See what cookies and similar technologies may be used on our website, and how you can manage them."
-      sections={sections}
-    />
+    <>
+      <JsonLd data={breadcrumbSchema} />
+      <LegalPage
+        eyebrow="COOKIE POLICY"
+        title="A more transparent browsing experience."
+        description="See what cookies and similar technologies may be used on our website, and how you can manage them."
+        sections={sections}
+      />
+    </>
   );
 }
