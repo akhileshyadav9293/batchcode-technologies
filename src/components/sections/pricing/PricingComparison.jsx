@@ -16,48 +16,44 @@ const rows = [
     ),
   },
   {
-    label: "Ideal customer",
-    values: packages.map((item) => item.idealFor),
+    label: "Number of pages",
+    values: packages.map((item) => item.pages),
   },
   {
-    label: "Pages",
-    values: packages.map((item) => item.pages),
+    label: "Design customization",
+    values: packages.map((item) => item.designCustomization),
   },
   {
     label: "Responsive design",
     values: packages.map((item) => item.responsive),
   },
   {
-    label: "SEO scope",
+    label: "SEO",
     values: packages.map((item) => item.seo),
   },
   {
-    label: "Revision policy",
+    label: "Forms and integrations",
+    values: packages.map((item) => item.formsIntegrations),
+  },
+  {
+    label: "Content support",
+    values: packages.map((item) => item.contentSupport),
+  },
+  {
+    label: "Revisions",
     values: packages.map((item) => item.revisions),
   },
   {
-    label: "Delivery estimate",
+    label: "Delivery timeline",
     values: packages.map((item) => item.delivery),
   },
   {
-    label: "Support details",
+    label: "Deployment and handover",
+    values: packages.map((item) => item.handover),
+  },
+  {
+    label: "Support and maintenance",
     values: packages.map((item) => item.support),
-  },
-  {
-    label: "Lead capture form",
-    values: ["Contact / WhatsApp CTA", true, "As scoped"],
-  },
-  {
-    label: "Custom visual direction",
-    values: [false, true, "As scoped"],
-  },
-  {
-    label: "E-commerce / custom app work",
-    values: [false, false, true],
-  },
-  {
-    label: "Third-party integrations",
-    values: [false, false, "As scoped"],
   },
 ];
 
@@ -72,7 +68,7 @@ function CellValue({ value }) {
 
   if (value === false) {
     return (
-      <span className="inline-flex items-center gap-2 text-slate-500">
+      <span className="inline-flex items-center gap-2 text-slate-400">
         <Minus size={16} aria-hidden="true" /> Not included
       </span>
     );
@@ -88,7 +84,7 @@ export default function PricingComparison() {
         <SectionHeading
           eyebrow="PACKAGE COMPARISON"
           title="See the differences side by side."
-          description="Use this table to compare INR and USD starting prices plus scope details, then choose the package that fits your current stage."
+          description="Use this table to compare starting prices and detailed scope differences across pages, design, SEO, integrations, revisions and support."
           centered
         />
 

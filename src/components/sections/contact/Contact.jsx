@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { CheckCircle2, MessageCircle } from "lucide-react";
 import { siteData } from "@/data/siteData";
 import ContactForm from "./ContactForm";
@@ -55,7 +56,9 @@ export default function Contact({ pageLayout = false }) {
                 </Button>
               </div>
             </div>
-            <ContactForm />
+            <Suspense fallback={null}>
+              <ContactForm />
+            </Suspense>
           </div>
 
           {/* <ContactCard whatsapp={whatsapp} /> */}
@@ -67,8 +70,10 @@ export default function Contact({ pageLayout = false }) {
   return (
     <section id="contact" className="section-padding">
       <div className="container-shell">
-        <div className="grid gap-8 lg:grid-cols-[1.35fr_.65fr] lg:items-start">
-          <ContactForm />
+        <div className="grid gap-8 lg:grid-cols-[1.35fr_.80fr] lg:items-start">
+          <Suspense fallback={null}>
+            <ContactForm />
+          </Suspense>
           <ContactDetails whatsapp={whatsapp} />
         </div>
       </div>

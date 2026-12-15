@@ -1,10 +1,38 @@
 import ServicesPage from "@/app/pages/ServicesPage";
-import { siteData } from "@/data/siteData";
+import JsonLd from "@/components/seo/JsonLd";
+import {
+  createPageMetadata,
+  getBreadcrumbStructuredData,
+  getServicesStructuredData,
+} from "@/lib/seo";
 
-export const metadata = {
-  title: "Web Design & Development Services",
-  description: `Explore ${siteData.brand} web design, e-commerce, SaaS, BPO, KPO, white-label development, and custom software services for growing businesses.`,
-  alternates: { canonical: "/services" },
-};
+export const metadata = createPageMetadata({
+  title: "Website, React.js & Custom Web Development Services",
+  description:
+    "Website development services, React.js frontend engineering, e-commerce websites, custom web applications, app development and SaaS software from Indore, India.",
+  path: "/services",
+  keywords: [
+    "Website Development Services",
+    "React.js Development",
+    "E-commerce Website Development",
+    "Custom Web Application Development",
+    "Frontend Development Services",
+    "App Development",
+    "SaaS Software Development",
+  ],
+});
 
-export default ServicesPage;
+const breadcrumbSchema = getBreadcrumbStructuredData([
+  { name: "Home", path: "/" },
+  { name: "Services", path: "/services" },
+]);
+
+export default function ServicesRoutePage() {
+  return (
+    <>
+      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={getServicesStructuredData()} />
+      <ServicesPage />
+    </>
+  );
+}
