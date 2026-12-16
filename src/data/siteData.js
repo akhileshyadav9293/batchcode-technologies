@@ -9,13 +9,13 @@ export const siteData = {
   ],
   location: "Indore, Madhya Pradesh, India",
   socialLinks: {
-    facebook: "",
-    instagram: "",
-    telegram: "",
-    linkedin: "",
+    telegram: "https://t.me/BatchCodeTechnologies",
+    linkedin: "#",
+    facebook: "#",
+    instagram: "https://www.instagram.com/batchcodetechnologies2026/",
   },
   // Replace this with your real WhatsApp number in international format, digits only.
-  whatsappNumber: "919165360293",
+  whatsappNumber: "919203232291",
   whatsappMessage:
     "Hi BatchCode Technologies, I would like to discuss a website or software project.",
   web3FormsAccessKey:
@@ -341,12 +341,15 @@ export const projects = [
     category: "Real Estate",
     industry: "Real Estate",
     kind: "concept",
-    projectLabel: "Concept Project",
-    title: "UrbanNest Realty",
-    description: "A property browsing experience built for clarity.",
-    type: "Real estate website",
-    color: "from-violet-500/20 via-fuchsia-500/10 to-pink-500/20",
-    initials: "UN",
+    projectLabel: "Demo Project",
+    title: "GuruKripa Real Estate",
+    description:
+      "A polished real-estate website demo for exploring residential, commercial, and land opportunities in Indore.",
+    type: "Real estate website demo",
+    color: "from-emerald-500/20 via-amber-500/10 to-lime-500/20",
+    initials: "GK",
+    image: "/assets/images/thumbnails/portfolio/gurukripa-real-estate-demo.webp",
+    imageAlt: "GuruKripa Real Estate website demo homepage preview",
   },
   {
     category: "Finance",

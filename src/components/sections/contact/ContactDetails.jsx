@@ -1,10 +1,11 @@
 import { Globe2, Mail, MapPin, MessageCircle } from "lucide-react";
 import { siteData } from "@/data/siteData";
 import Button from "@/components/ui/Button";
+import EmailCopyButton from "./EmailCopyButton";
 
 export default function ContactDetails({ whatsapp, showAction = true }) {
   return (
-    <aside className="rounded-2xl border border-white/10 bg-black/10 p-6 backdrop-blur">
+    <aside className="rounded-2xl border border-white/10 bg-black/10 py-5 px-4 backdrop-blur">
       <p className="text-xs font-bold uppercase tracking-[0.18em] text-sky-300">
         LET&apos;S CONNECT
       </p>
@@ -22,14 +23,18 @@ export default function ContactDetails({ whatsapp, showAction = true }) {
             <p className="text-xs text-slate-500">Email</p>
             <div className="mt-1 space-y-2">
               {siteData.emails.map(({ label, address }) => (
-                <a
-                  className="block break-all text-sm text-white hover:text-sky-300"
-                  href={`mailto:${address}`}
-                  key={address}
-                >
-                  <span className="mr-2 text-xs text-slate-500 min-w-12 inline-block">{label}</span>
-                  {address}
-                </a>
+                <div className="flex items-center gap-1" key={address}>
+                  <a
+                    className="min-w-0 break-all text-sm text-white hover:text-sky-300"
+                    href={`mailto:${address}`}
+                  >
+                    <span className="mr-2 inline-block min-w-12 text-xs text-slate-500">
+                      {label}
+                    </span>
+                    {address}
+                  </a>
+                  <EmailCopyButton address={address} />
+                </div>
               ))}
             </div>
           </div>
