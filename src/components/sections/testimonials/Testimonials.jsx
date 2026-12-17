@@ -9,54 +9,9 @@ import {
 import useEmblaCarousel from "embla-carousel-react";
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import SectionHeading from "../common/SectionHeading";
-import ClientBrandMarquee from "@/components/ui/ClientBrandMarquee";
 import TestimonialCard from "@/components/ui/TestimonialCard";
 import Button from "@/components/ui/Button";
-
-const sampleTestimonials = [
-  {
-    projectType: "Website project",
-    authorName: "Aanya Mehta",
-    authorRole: "Founder, LumaLearn",
-    quote:
-      "The team turned our early ideas into a clear, welcoming website. The whole process felt thoughtful, collaborative, and easy to follow.",
-  },
-  {
-    projectType: "E-commerce project",
-    authorName: "Rohan Sethi",
-    authorRole: "Co-founder, NimbleCart",
-    quote:
-      "Our store feels much easier to explore, and the checkout journey is simple from start to finish. The details really made a difference.",
-  },
-  {
-    projectType: "Healthcare website",
-    authorName: "Ira Kapoor",
-    authorRole: "Director, Careloop",
-    quote:
-      "We needed a calm, clear way to explain our services. The new experience feels reassuring and works beautifully on mobile.",
-  },
-  {
-    projectType: "Landing page",
-    authorName: "Dev Malhotra",
-    authorRole: "Owner, Morrow & Moss",
-    quote:
-      "The page tells our story without feeling crowded. We especially appreciate how the design keeps the focus on what matters.",
-  },
-  {
-    projectType: "Web application",
-    authorName: "Sana Qureshi",
-    authorRole: "Product lead, Orbito",
-    quote:
-      "The dashboard makes a complicated workflow feel manageable. Communication was clear, and each milestone felt well considered.",
-  },
-  {
-    projectType: "Custom software",
-    authorName: "Kabir Rao",
-    authorRole: "Creative director, Studio Solis",
-    quote:
-      "The finished experience feels distinctive to our studio. It gave us a stronger way to present our work and connect with new people.",
-  },
-];
+import clientProjects from "./testimonial.constant";
 
 export default function Testimonials() {
   const sectionRef = useRef(null);
@@ -142,13 +97,13 @@ export default function Testimonials() {
     else emblaApi.scrollNext(shouldJump);
   };
 
-  const slideCount = emblaApi?.scrollSnapList().length ?? sampleTestimonials.length;
+  const slideCount = emblaApi?.scrollSnapList().length ?? clientProjects.length;
 
   return (
     <section
       ref={sectionRef}
       id="testimonials"
-      className="section-padding border-y border-white/[.06] bg-brand-header"
+      className="section-padding border-y border-white/6 bg-brand-header"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onFocusCapture={() => setHasFocus(true)}
@@ -163,19 +118,19 @@ export default function Testimonials() {
     >
       <div className="container-shell">
         <SectionHeading
-          eyebrow="SAMPLE REVIEWS"
-          title="A glimpse of what great collaboration can feel like."
-          description="The names, brands, ratings, and reviews below are fictional examples for design preview only — they are not real client endorsements."
+          eyebrow="CLIENT PROJECTS"
+          title="Websites shaped around real business needs."
+          description="Explore work delivered for Rudranshi Enterprises and Coterie Systems. These cards summarize project scope; they are not client quotes or ratings."
           centered
         />
-        <ClientBrandMarquee />
+        {/* <ClientBrandMarquee /> */}
         <div className="testimonial-slider-controls mt-12">
           <div className="flex items-center gap-3">
             <Button
               variant="secondary"
               className="!h-11 !min-h-11 !w-11 !rounded-full !p-0"
               type="button"
-              aria-label="Previous testimonial"
+              aria-label="Previous client project"
               onClick={() => scrollBy("previous")}
             >
               <ArrowLeft size={17} />
@@ -184,7 +139,7 @@ export default function Testimonials() {
               variant="secondary"
               className="!h-11 !min-h-11 !w-11 !rounded-full !p-0"
               type="button"
-              aria-label="Next testimonial"
+              aria-label="Next client project"
               onClick={() => scrollBy("next")}
             >
               <ArrowRight size={17} />
@@ -217,34 +172,34 @@ export default function Testimonials() {
           ref={emblaRef}
           className="testimonial-slider-viewport"
           role="region"
-          aria-label="Client testimonials"
+          aria-label="Client project highlights"
           aria-roledescription="carousel"
           onPointerDownCapture={() => setIsDragging(true)}
           onPointerUpCapture={() => setIsDragging(false)}
           onPointerCancelCapture={() => setIsDragging(false)}
         >
           <div className="testimonial-slider">
-            {sampleTestimonials.map((testimonial, index) => (
+            {clientProjects.map((project, index) => (
               <div
                 className="testimonial-slide"
-                key={testimonial.projectType}
+                key={project.authorName}
                 role="group"
                 aria-roledescription="slide"
-                aria-label={`${index + 1} of ${sampleTestimonials.length}`}
+                aria-label={`${index + 1} of ${clientProjects.length}`}
               >
-                <TestimonialCard {...testimonial} />
+                <TestimonialCard {...project} />
               </div>
             ))}
           </div>
         </div>
 
-        <div className="mt-7 flex justify-center gap-2" aria-label="Choose testimonial">
+        <div className="mt-7 flex justify-center gap-2" role="group" aria-label="Choose a client project">
           {Array.from({ length: slideCount }, (_, index) => (
             <button
               className="testimonial-dot"
               key={index}
               type="button"
-              aria-label={`Show testimonial ${index + 1}`}
+              aria-label={`Show client project ${index + 1}`}
               aria-current={activeIndex === index ? "true" : undefined}
               onClick={() => goToSlide(index)}
             />

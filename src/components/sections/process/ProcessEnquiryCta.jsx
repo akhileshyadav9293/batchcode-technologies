@@ -20,14 +20,11 @@ export default function ProcessEnquiryCta() {
               <p className="mt-4 max-w-xl text-sm leading-7 text-slate-400">
                 Tell us what you want to build. We will review your goals,
                 suggest a practical approach and confirm scope before work
-                begins. You can also explore our services and pricing first.
+                begins. You can also explore our services first.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Button href="/services" variant="secondary">
                   View services <ArrowUpRight size={16} />
-                </Button>
-                <Button href="/pricing" variant="secondary">
-                  View pricing <ArrowUpRight size={16} />
                 </Button>
               </div>
             </div>

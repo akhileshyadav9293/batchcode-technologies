@@ -4,7 +4,6 @@ import About from "@/components/sections/about/About";
 import Portfolio from "@/components/sections/portfolio/Portfolio";
 import Testimonials from "@/components/sections/testimonials/Testimonials";
 import Process from "@/components/sections/process/Process";
-import Pricing from "@/components/sections/pricing/Pricing";
 import Contact from "@/components/sections/contact/Contact";
 
 export default function HomePageContent() {
@@ -14,9 +13,8 @@ export default function HomePageContent() {
       <Services />
       <About />
       <Portfolio limit={6} />
-      {/* <Testimonials /> */}
+      <Testimonials />
       <Process />
-      <Pricing />
       <Contact />
     </main>
   );
