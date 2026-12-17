@@ -38,7 +38,7 @@ export default function CareersPage() {
               We don&apos;t have any open positions right now. Please check back
               later for updates on future opportunities.
             </p>
-            <div className="mt-7 inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/10 px-4 py-2 text-xs font-semibold text-slate-400">
+            <div className="mt-7 inline-flex items-center gap-2 rounded-full border border-white/10 bg-brand-surface px-4 py-2 text-xs font-semibold text-slate-400">
               <span className="h-2 w-2 rounded-full bg-slate-500" aria-hidden="true" />
               0 open roles
             </div>

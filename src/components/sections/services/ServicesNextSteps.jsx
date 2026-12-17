@@ -18,16 +18,12 @@ export default function ServicesNextSteps() {
                 Not sure which service to choose?
               </h2>
               <p className="mt-4 max-w-xl text-sm leading-7 text-slate-400">
-                Review recent work, compare starting prices, or tell us what you
-                want to build. We will help you pick a practical path before
-                work begins.
+                Review recent work, or tell us what you want to build. We will
+                help you pick a practical path before work begins.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Button href="/work" variant="secondary">
                   View portfolio <ArrowUpRight size={16} />
-                </Button>
-                <Button href="/pricing" variant="secondary">
-                  View pricing <ArrowUpRight size={16} />
                 </Button>
               </div>
             </div>

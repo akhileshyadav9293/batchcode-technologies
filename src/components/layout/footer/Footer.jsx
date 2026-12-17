@@ -1,36 +1,15 @@
 import Link from "next/link";
-import { ArrowUpRight, Mail, MapPin, MessageCircle, Linkedin } from "lucide-react";
+import {
+  ArrowUpRight,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Linkedin,
+} from "lucide-react";
 import { siteData } from "@/data/siteData";
 import BrandLogo from "@/components/brand/BrandLogo";
 import SocialLinks from "@/components/ui/SocialLinks";
-
-const companyLinks = [
-  ["About Us", "/about"],
-  ["Our Work", "/work"],
-  ["Our Process", "/process"],
-  ["Pricing", "/pricing"],
-  ["Careers", "/careers"],
-  ["Contact", "/contact"],
-];
-
-const serviceLinks = [
-  ["Website Development", "/services#website-development"],
-  ["E-commerce Development", "/services#ecommerce-development"],
-  ["Custom Web Applications", "/services#custom-web-application-development"],
-  ["App Development", "/services#app-development"],
-  ["SaaS Software", "/services#saas-software-development"],
-  ["UI/UX & Web Design", "/services#ui-ux-frontend-development"],
-  ["All Services", "/services"],
-];
-
-const resourceLinks = [
-  ["Products", "/products"],
-  ["Client Projects", "/work#client-projects"],
-  ["Concept Projects", "/work#concept-projects"],
-  ["Privacy Policy", "/privacy-policy"],
-  ["Terms of Service", "/terms-of-service"],
-  ["Cookie Policy", "/cookie-policy"],
-];
+import { companyLinks, resourceLinks, serviceLinks } from "./footer.constant";
 
 export default function Footer() {
   const whatsappHref = `https://wa.me/${siteData.whatsappNumber}?text=${encodeURIComponent(
@@ -52,13 +31,12 @@ export default function Footer() {
               className="inline-flex items-center gap-3 rounded-xl"
               aria-label={`${siteData.brand} home`}
             >
-              <BrandLogo size={48} />
+              <BrandLogo priority={true} size={48} theme="dark" />
             </Link>
             <p className="mt-4 text-sm leading-7 text-slate-400">
               Web development, e-commerce and custom software engineering from
               Indore, India — working with growing businesses worldwide.
             </p>
-            <SocialLinks />
           </div>
 
           <nav aria-label="Company links" className="min-w-0">
@@ -179,11 +157,22 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col justify-between gap-3 border-t border-white/[0.07] pt-6 text-xs text-slate-400 sm:flex-row">
-          <p>
-            © {new Date().getFullYear()} {siteData.brand}. All rights reserved.
+        <div className="footer-bottom">
+          <div className="footer-bottom-row">
+            <div className="footer-bottom-copyright">
+              <p>
+                © {new Date().getFullYear()} {siteData.brand}. All rights
+                reserved.
+              </p>
+            </div>
+            <div className="footer-bottom-social">
+              <span>Follow us</span>
+              <SocialLinks />
+            </div>
+          </div>
+          <p className="footer-brand-wordmark" aria-hidden="true">
+            {siteData.brand}
           </p>
-          <p>Designed with purpose. Built with care.</p>
         </div>
       </div>
     </footer>

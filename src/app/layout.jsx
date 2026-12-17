@@ -1,7 +1,7 @@
 import { Manrope, Space_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
+import Header from "@/components/layout/header/Header";
+import Footer from "@/components/layout/footer/Footer";
 import ScrollEffects from "@/components/effects/ScrollEffects";
 import BackToTop from "@/components/ui/BackToTop";
 import JsonLd from "@/components/seo/JsonLd";

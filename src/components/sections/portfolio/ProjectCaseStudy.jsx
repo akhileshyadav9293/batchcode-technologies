@@ -81,7 +81,7 @@ export default function ProjectCaseStudy({ project, labelledBy }) {
             Screenshot
           </p>
           <ProjectVisual project={project} className="mt-4" />
-          <div className="mt-5 rounded-2xl border border-white/10 bg-black/20 p-4">
+          <div className="mt-5 rounded-2xl border border-white/10 bg-brand-surface p-4">
             <h3 className="text-[11px] font-bold uppercase tracking-[0.16em] text-sky-300">
               Live website
             </h3>
