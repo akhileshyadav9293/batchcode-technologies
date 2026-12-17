@@ -5,7 +5,7 @@ import EmailCopyButton from "./EmailCopyButton";
 
 export default function ContactDetails({ whatsapp, showAction = true }) {
   return (
-    <aside className="rounded-2xl border border-white/10 bg-black/10 py-5 px-4 backdrop-blur">
+    <aside className="rounded-2xl border border-white/10 bg-brand-surface py-5 px-4 backdrop-blur">
       <p className="text-xs font-bold uppercase tracking-[0.18em] text-sky-300">
         LET&apos;S CONNECT
       </p>

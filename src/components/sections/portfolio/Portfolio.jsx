@@ -197,7 +197,7 @@ export default function Portfolio({ showFilters = false, limit }) {
                 className="scroll-mt-28"
                 key={project.title}
               >
-                <p className="eyebrow">CLIENT PROJECT</p>
+                <p className="eyebrow mb-3">CLIENT PROJECT</p>
                 <ProjectCaseStudy
                   project={project}
                   labelledBy={`${industrySlug(project.title)}-case-title`}

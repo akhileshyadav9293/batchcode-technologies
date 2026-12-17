@@ -154,9 +154,6 @@ export default function Services({
             <Button href="/services" variant="secondary">
               Explore all services <ArrowUpRight size={16} aria-hidden="true" />
             </Button>
-            <Button href="/pricing" variant="secondary">
-              View starting packages <ArrowUpRight size={16} aria-hidden="true" />
-            </Button>
           </div>
         ) : null}
       </div>
