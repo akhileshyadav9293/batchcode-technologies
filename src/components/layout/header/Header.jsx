@@ -81,7 +81,7 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-200 ${scrolled || open
+      className={`site-header fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-200 ${scrolled || open
         ? "border-white/10 bg-brand-header/95 shadow-[0_12px_36px_rgba(2,6,23,0.45)] backdrop-blur-md"
         : "border-white/[0.05] bg-brand-header/80"
         }`}
