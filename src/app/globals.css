@@ -106,6 +106,10 @@
   --brand-rgb-ink-green: 16, 26, 20;
 }
 
+:root:not([data-theme="dark"]) .site-header {
+  background-color: #fff;
+}
+
 @theme inline {
   --color-white: var(--brand-white);
   --color-black: #000000;
