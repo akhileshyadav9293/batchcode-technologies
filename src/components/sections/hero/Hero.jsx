@@ -1,6 +1,15 @@
-import { ArrowDown, ArrowUpRight, CheckCircle2, Code2, Layers3 } from "lucide-react";
+import {
+  Activity,
+  ArrowDown,
+  ArrowUpRight,
+  BrainCircuit,
+  CheckCircle2,
+  Cloud,
+  Code2,
+  Database,
+  Workflow,
+} from "lucide-react";
 import Button from "@/components/ui/Button";
-import { siteData } from "@/data/siteData";
 
 export default function Hero() {
   return (
@@ -37,72 +46,79 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[560px]">
-          <div className="absolute -inset-8 rounded-full bg-blue-500/10 blur-3xl" />
-          <div className="relative rounded-[28px] border border-white/10 bg-brand-panel/90 p-3 shadow-2xl shadow-blue-950/50">
-            <div className="flex items-center justify-between border-b border-white/[0.07] px-3 pb-4 pt-2">
+        <div className="hero-tech-scene" role="img" aria-label="AI, software engineering, cloud, and automation technology illustration">
+          <div className="hero-tech-glow" />
+          <div className="hero-tech-grid" />
+          <svg className="hero-tech-connectors" viewBox="0 0 560 500" fill="none" aria-hidden="true">
+            <path d="M145 145 252 211 398 116M252 211l145 119M112 353l140-142 204 178" />
+            <circle cx="145" cy="145" r="4" />
+            <circle cx="398" cy="116" r="4" />
+            <circle cx="112" cy="353" r="4" />
+            <circle cx="397" cy="330" r="4" />
+          </svg>
+
+          <div className="hero-tech-orbit hero-tech-orbit-outer" />
+          <div className="hero-tech-orbit hero-tech-orbit-inner" />
+          <div className="hero-ai-core">
+            <div className="hero-ai-core-halo" />
+            <div className="hero-ai-core-icon">
+              <BrainCircuit size={42} strokeWidth={1.5} />
+            </div>
+            <span className="hero-ai-core-label">AI CORE</span>
+            <span className="hero-ai-core-node hero-ai-node-one" />
+            <span className="hero-ai-core-node hero-ai-node-two" />
+            <span className="hero-ai-core-node hero-ai-node-three" />
+            <span className="hero-ai-core-node hero-ai-node-four" />
+          </div>
+
+          <div className="hero-tech-card hero-code-card">
+            <div className="hero-code-topbar">
               <div className="flex gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
-                <span className="h-2.5 w-2.5 rounded-full bg-amber-300/80" />
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
+                <span className="h-2 w-2 rounded-full bg-rose-400" />
+                <span className="h-2 w-2 rounded-full bg-amber-300" />
+                <span className="h-2 w-2 rounded-full bg-emerald-400" />
               </div>
-              <div className="rounded-md border border-white/10 bg-white/[0.04] px-12 py-1.5 text-[9px] text-slate-500">
-                {siteData.brand}.com
-              </div>
-              <span className="text-xs text-slate-500">•••</span>
+              <span>app.tsx</span>
+              <Code2 size={13} />
             </div>
-            <div className="grid gap-4 p-4 sm:grid-cols-[1fr_130px] sm:p-6">
-              <div className="flex min-h-[270px] flex-col justify-between rounded-2xl bg-gradient-to-br from-brand-panel via-brand-surface to-brand-header p-6">
-                <div className="flex items-center gap-2 text-xs font-bold text-sky-200">
-                  <span className="brand-mark !h-7 !w-7 !rounded-lg !text-sm" aria-hidden="true">B</span>
-                  BATCHCODE
-                </div>
-                <div>
-                  <p className="font-display text-3xl font-bold leading-tight text-white">
-                    Build what moves business forward.
-                  </p>
-                  <p className="mt-3 max-w-[230px] text-xs leading-5 text-blue-100/65">
-                    Thoughtful software, built around your goals.
-                  </p>
-                  <span className="mt-5 inline-flex rounded-full bg-sky-300 px-4 py-2 text-[10px] font-bold text-slate-950">
-                    Discover more ↗
-                  </span>
-                </div>
-              </div>
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-1">
-                <div className="flex min-h-[125px] flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.04] p-4">
-                  <Code2 className="text-sky-300" size={22} />
-                  <div>
-                    <p className="font-display text-xl font-bold text-white">Clean</p>
-                    <p className="text-[10px] text-slate-500">Development</p>
-                  </div>
-                </div>
-                <div className="flex min-h-[125px] flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.04] p-4">
-                  <Layers3 className="text-violet-300" size={22} />
-                  <div>
-                    <p className="font-display text-xl font-bold text-white">Smart</p>
-                    <p className="text-[10px] text-slate-500">Experiences</p>
-                  </div>
-                </div>
-              </div>
+            <div className="hero-code-content">
+              <span><i>01</i><b>const</b> product = <em>createApp</em>();</span>
+              <span><i>02</i>await product.<em>connect</em>(ai);</span>
+              <span><i>03</i><b>return</b> &lt;Future /&gt;;</span>
             </div>
-            <div className="flex items-center justify-between border-t border-white/[0.07] px-5 py-4">
-              <span className="text-[10px] text-slate-500">DESIGNED TO MAKE AN IMPACT</span>
-              <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-sky-300">
-                <Code2 size={12} /> Engineered for impact
-              </span>
+            <div className="hero-code-status"><span /> Build successful <span>98ms</span></div>
+          </div>
+
+          <div className="hero-tech-card hero-cloud-card">
+            <span className="hero-tech-icon hero-cloud-icon"><Cloud size={19} /></span>
+            <span className="hero-card-copy"><b>Cloud systems</b><small>Connected &amp; scalable</small></span>
+            <span className="hero-cloud-pulse" />
+          </div>
+
+          <div className="hero-tech-card hero-workflow-card">
+            <span className="hero-tech-icon hero-workflow-icon"><Workflow size={19} /></span>
+            <span className="hero-card-copy"><b>AI workflow</b><small>3 tasks automated</small></span>
+            <span className="hero-workflow-check">✓</span>
+          </div>
+
+          <div className="hero-tech-card hero-dashboard-card">
+            <div className="hero-dashboard-heading">
+              <span className="hero-tech-icon hero-dashboard-icon"><Activity size={16} /></span>
+              <span><b>Live insights</b><small>System overview</small></span>
+              <span className="hero-dashboard-live"><i /> LIVE</span>
+            </div>
+            <div className="hero-dashboard-chart">
+              <span /><span /><span /><span /><span /><span /><span />
+            </div>
+            <div className="hero-dashboard-footer">
+              <span><Database size={12} /> Data synced</span>
+              <b>+24.8%</b>
             </div>
           </div>
-          <div className="absolute -bottom-7 -left-5 hidden rounded-2xl border border-white/10 bg-brand-panel p-4 shadow-xl sm:block">
-            <p className="text-[10px] text-slate-500">OUR APPROACH</p>
-            <p className="mt-1 font-display text-sm font-bold text-white">Plan. Engineer. Launch.</p>
-          </div>
-          <div className="code-orbit" aria-hidden="true">
-            <span className="code-orbit-ring" />
-            <span className="code-orbit-node code-orbit-node-one" />
-            <span className="code-orbit-node code-orbit-node-two" />
-            <span className="code-orbit-node code-orbit-node-three" />
-            <Code2 className="code-orbit-mark" size={18} />
+
+          <div className="hero-tech-label">
+            <span className="hero-tech-label-mark"><Code2 size={14} /></span>
+            <span><b>Built for what’s next</b><small>AI · Software · Automation</small></span>
           </div>
         </div>
       </div>
