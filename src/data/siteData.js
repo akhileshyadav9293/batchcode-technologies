@@ -519,8 +519,8 @@ export const packages = [
   {
     name: 'Launch',
     description: 'A professional starting point for a new business.',
-    price: '₹7,999',
-    priceUsd: '$95',
+    price: '₹9,999',
+    priceUsd: '$108',
     featured: false,
     idealFor:
       'New businesses and professionals who need a clear, credible website to get started online.',
@@ -547,8 +547,8 @@ export const packages = [
   {
     name: 'Grow',
     description: 'More room to showcase your services and grow enquiries.',
-    price: '₹12,999',
-    priceUsd: '$155',
+    price: '₹14,999',
+    priceUsd: '$162',
     featured: true,
     idealFor:
       'Growing businesses that need more pages, stronger presentation and better enquiry capture.',
