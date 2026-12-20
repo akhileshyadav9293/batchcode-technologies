@@ -17,6 +17,7 @@ export const serviceLinks = [
 ];
 
 export const resourceLinks = [
+  ["Pricing", "/pricing"],
   ["Products", "/products"],
   ["Client Projects", "/work#client-projects"],
   ["Concept Projects", "/work#concept-projects"],
