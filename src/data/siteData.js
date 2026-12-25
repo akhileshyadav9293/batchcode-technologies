@@ -12,7 +12,7 @@ export const siteData = {
   socialLinks: {
     telegram: 'https://t.me/BatchCodeTechnologies',
     linkedin: '#',
-    facebook: '#',
+    facebook: 'https://www.facebook.com/profile.php?id=61598023468916',
     instagram: 'https://www.instagram.com/batchcodetechnologies2026/',
   },
   // Replace this with your real WhatsApp number in international format, digits only.
@@ -482,6 +482,7 @@ export const projects = [
     type: 'Gym management dashboard',
     color: 'from-lime-500/20 via-emerald-500/10 to-teal-500/20',
     initials: 'PF',
+    link: 'https://gym-management-system.batchcodetechnologies.com/',
     image: '/assets/images/thumbnails/portfolio/pulsefit-gym-dashboard.png',
     imageAlt:
       'PulseFit gym management dashboard showing members, revenue, attendance, transactions, and expiring memberships',
