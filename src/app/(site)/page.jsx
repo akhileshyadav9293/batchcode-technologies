@@ -2,12 +2,16 @@ import HomePageContent from "@/app/pages/HomePageContent";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  title: "Web Development Company in Indore | BatchCode Technologies",
+  title: "BatchCode Technologies | Web Development Company in Indore",
   absoluteTitle: true,
   description:
-    "Web development company in Indore, India offering website development services, React.js frontend, e-commerce stores and custom web applications.",
+    "BatchCode Technologies is an Indore-based web development company building business websites, e-commerce stores, React.js applications and custom software for clients in India and worldwide.",
   path: "/",
   keywords: [
+    "BatchCode Technologies",
+    "Batchcode Technologies Indore",
+    "Batch Code Technologies",
+    "BatchCode",
     "Web Development Company in Indore",
     "Website Development Services",
     "React.js Development",

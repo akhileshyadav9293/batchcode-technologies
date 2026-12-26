@@ -4,7 +4,6 @@ import About from "@/components/sections/about/About";
 import Portfolio from "@/components/sections/portfolio/Portfolio";
 import Testimonials from "@/components/sections/testimonials/Testimonials";
 import Process from "@/components/sections/process/Process";
-import Contact from "@/components/sections/contact/Contact";
 
 export default function HomePageContent() {
   return (
@@ -12,10 +11,9 @@ export default function HomePageContent() {
       <Hero />
       <Services />
       <About />
-      <Portfolio limit={6} />
+      <Portfolio limit={6} featuredProject="Rudranshi Enterprises" />
       <Testimonials />
       <Process />
-      <Contact />
     </main>
   );
 }

@@ -1,10 +1,11 @@
-import { Building2 } from "lucide-react";
+import { Building2, ExternalLink } from "lucide-react";
 
 export default function TestimonialCard({
   summary,
   projectType,
   authorName,
   authorRole,
+  websiteUrl,
 }) {
   return (
     <article className="testimonial-card flex min-h-72 flex-col rounded-3xl p-6 sm:p-8">
@@ -29,9 +30,22 @@ export default function TestimonialCard({
       </p>
 
       <div className="mt-7 border-t border-white/10 pt-5">
-        <div>
-          <p className="text-sm font-bold text-white">{authorName}</p>
-          <p className="mt-1 text-xs text-slate-400">{authorRole}</p>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="text-sm font-bold text-white">{authorName}</p>
+            <p className="mt-1 text-xs text-slate-400">{authorRole}</p>
+          </div>
+          {websiteUrl ? (
+            <a
+              href={websiteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-300 transition-colors hover:text-sky-200"
+              aria-label={`Visit ${authorName} website`}
+            >
+              Visit website <ExternalLink size={13} aria-hidden="true" />
+            </a>
+          ) : null}
         </div>
       </div>
     </article>

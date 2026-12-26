@@ -11,9 +11,9 @@ export const siteData = {
   location: 'Indore, Madhya Pradesh, India',
   socialLinks: {
     telegram: 'https://t.me/BatchCodeTechnologies',
-    linkedin: '#',
     facebook: 'https://www.facebook.com/profile.php?id=61598023468916',
     instagram: 'https://www.instagram.com/batchcodetechnologies2026/',
+    linkedin: '#',
   },
   // Replace this with your real WhatsApp number in international format, digits only.
   whatsappNumber: '919203232291',
@@ -302,44 +302,20 @@ export const projects = [
     imageAlt: 'GuruKripa Real Estate website demo homepage preview',
   },
   {
-    category: 'Retails & E-commerce',
-    categoryLabel: 'Retail & E-commerce',
-    industry: 'Retail & hardware services',
-    kind: 'client',
-    projectLabel: 'Client Project',
-    title: 'Rudranshi Enterprises',
+    category: 'Fitness & Wellness',
+    industry: 'Fitness & Wellness',
+    kind: 'concept',
+    projectLabel: 'Concept Project',
+    title: 'FitGM',
     description:
-      'A hardware services website for laptop and desktop repair, CCTV cameras, and professional installation.',
-    type: 'Hardware services website',
-    color: 'from-sky-500/25 via-blue-500/10 to-indigo-500/20',
-    initials: 'RE',
-    image: '/assets/images/thumbnails/portfolio/rudranshi-portfolio-card.webp',
+      'A gym management platform for managing gym members, memberships, attendance, trainers, classes, equipment, and payments.',
+    type: 'Gym management platform',
+    color: 'from-lime-500/20 via-emerald-500/10 to-teal-500/20',
+    initials: 'FG',
+    link: 'https://gym-management-system.batchcodetechnologies.com/',
+    image: '/assets/images/thumbnails/portfolio/pulsefit-gym-dashboard.png',
     imageAlt:
-      'Rudranshi Enterprises laptop repair and CCTV services website preview',
-    caseStudy: {
-      industry: 'Retail & hardware services',
-      overview:
-        'A hardware services website for laptop and desktop repair, CCTV cameras, and professional installation. The project screenshot presents Rudranshi Enterprises as local tech support in Silicon City, Rau.',
-      requirements: [
-        'Explain laptop and desktop repair, CCTV cameras, and professional installation on one business website.',
-        'Include Services, About, and Contact so visitors can move through the business without a long hunt.',
-        'Offer a direct enquiry path, including WhatsApp, next to the introduction.',
-      ],
-      challenges: [
-        'Repair, CCTV, and installation had to read as related services of one local company.',
-        'The next step had to stay visible, so an enquiry was not buried below the introduction.',
-      ],
-      solution:
-        'A service-led business website with a homepage that states the offer, navigation for Services, About, and Contact, and WhatsApp enquiry beside a path to explore services.',
-      features: [
-        'Homepage introducing laptop and desktop repair, CCTV cameras, and professional installation',
-        'Local positioning for Silicon City, Rau',
-        'Services, About, and Contact navigation',
-        'WhatsApp enquiry action',
-        'Explore Services path',
-        'A What we do section for everyday technology support',
-      ],
-    },
+      'FitGM gym management dashboard showing members, memberships, attendance, revenue, trainers, classes, and recent transactions',
   },
   {
     category: 'Corporate Services',
@@ -357,22 +333,22 @@ export const projects = [
     imageAlt:
       'Coterie Systems corporate IT advisory and software development website preview',
   },
-  {
-    category: 'Food & Beverage',
-    industry: 'Food & Beverage',
-    kind: 'concept',
-    projectLabel: 'Concept Project',
-    title: 'Shree Shyam Rasoi',
-    description:
-      'A tiffin management platform concept for organizing meal subscriptions, deliveries, and payments.',
-    type: 'Tiffin centre management platform',
-    color: 'from-amber-500/25 via-orange-500/10 to-rose-500/20',
-    initials: 'SSR',
-    link: 'https://shree-shyam-rasoi.batchcodetechnologies.com/',
-    image: '/assets/images/thumbnails/portfolio/shree-shyam-rasoi-setup.png',
-    imageAlt:
-      'Shree Shyam Rasoi tiffin management app showing its admin profile setup screen',
-  },
+  // {
+  //   category: 'Food & Beverage',
+  //   industry: 'Food & Beverage',
+  //   kind: 'concept',
+  //   projectLabel: 'Concept Project',
+  //   title: 'Shree Shyam Rasoi',
+  //   description:
+  //     'A tiffin management platform concept for organizing meal subscriptions, deliveries, and payments.',
+  //   type: 'Tiffin centre management platform',
+  //   color: 'from-amber-500/25 via-orange-500/10 to-rose-500/20',
+  //   initials: 'SSR',
+  //   link: 'https://shree-shyam-rasoi.batchcodetechnologies.com/',
+  //   image: '/assets/images/thumbnails/portfolio/shree-shyam-rasoi-setup.png',
+  //   imageAlt:
+  //     'Shree Shyam Rasoi tiffin management app showing its admin profile setup screen',
+  // },
   {
     category: 'Finance',
     industry: 'Finance',
@@ -472,20 +448,45 @@ export const projects = [
       'CarePath patient portal overview showing appointments, care team, medications, health records, and care checklist',
   },
   {
-    category: 'Fitness & Wellness',
-    industry: 'Fitness & Wellness',
-    kind: 'concept',
-    projectLabel: 'Concept Project',
-    title: 'PulseFit',
+    category: 'Retails & E-commerce',
+    categoryLabel: 'Retail & E-commerce',
+    industry: 'Retail & hardware services',
+    kind: 'client',
+    projectLabel: 'Client Project',
+    title: 'Rudranshi Enterprises',
     description:
-      'A gym management dashboard concept for tracking members, attendance, revenue, and membership renewals.',
-    type: 'Gym management dashboard',
-    color: 'from-lime-500/20 via-emerald-500/10 to-teal-500/20',
-    initials: 'PF',
-    link: 'https://gym-management-system.batchcodetechnologies.com/',
-    image: '/assets/images/thumbnails/portfolio/pulsefit-gym-dashboard.png',
+      'A hardware services website for laptop and desktop repair, CCTV cameras, and professional installation.',
+    type: 'Hardware services website',
+    color: 'from-sky-500/25 via-blue-500/10 to-indigo-500/20',
+    initials: 'RE',
+    link: 'https://www.rudranshienterprises.in/',
+    image: '/assets/images/thumbnails/portfolio/rudranshi-enterprises-website.png',
     imageAlt:
-      'PulseFit gym management dashboard showing members, revenue, attendance, transactions, and expiring memberships',
+      'Rudranshi Enterprises website showing its laptop and desktop repair, CCTV sales and installation services, and local business information',
+    caseStudy: {
+      industry: 'Retail & hardware services',
+      overview:
+        'A hardware services website for laptop and desktop repair, CCTV cameras, and professional installation. The project screenshot presents Rudranshi Enterprises as local tech support in Silicon City, Rau.',
+      requirements: [
+        'Explain laptop and desktop repair, CCTV cameras, and professional installation on one business website.',
+        'Include Services, About, and Contact so visitors can move through the business without a long hunt.',
+        'Offer a direct enquiry path, including WhatsApp, next to the introduction.',
+      ],
+      challenges: [
+        'Repair, CCTV, and installation had to read as related services of one local company.',
+        'The next step had to stay visible, so an enquiry was not buried below the introduction.',
+      ],
+      solution:
+        'A service-led business website with a homepage that states the offer, navigation for Services, About, and Contact, and WhatsApp enquiry beside a path to explore services.',
+      features: [
+        'Homepage introducing laptop and desktop repair, CCTV cameras, and professional installation',
+        'Local positioning for Silicon City, Rau',
+        'Services, About, and Contact navigation',
+        'WhatsApp enquiry action',
+        'Explore Services path',
+        'A What we do section for everyday technology support',
+      ],
+    },
   },
 ];
 

@@ -11,6 +11,7 @@ import BrandLogo from "@/components/brand/BrandLogo";
 import Button from "@/components/ui/Button";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import { headerLinks } from "./header.constant";
+import FestivalManager from "@/components/FestivalManager";
 
 function normalizePath(path) {
   if (!path || path === "/") return "/";
@@ -86,6 +87,7 @@ export default function Header() {
         : "border-white/[0.05] bg-brand-header/80"
         }`}
     >
+      <FestivalManager location="header" />
       <nav
         aria-label="Primary navigation"
         className="container-shell flex h-[76px] items-center justify-between gap-4"

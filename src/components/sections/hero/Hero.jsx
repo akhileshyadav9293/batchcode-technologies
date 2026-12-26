@@ -10,10 +10,12 @@ import {
   Workflow,
 } from "lucide-react";
 import Button from "@/components/ui/Button";
+import FestivalManager from "@/components/FestivalManager";
 
 export default function Hero() {
   return (
     <section className="hero-grid relative overflow-hidden pb-24 pt-36 sm:pt-44 lg:pb-32 lg:pt-48">
+      <FestivalManager location="hero" />
       <div className="hero-glow hero-glow-one" />
       <div className="hero-glow hero-glow-two" />
       <div className="container-shell relative z-10 grid items-center gap-16 lg:grid-cols-[1.05fr_.95fr]">

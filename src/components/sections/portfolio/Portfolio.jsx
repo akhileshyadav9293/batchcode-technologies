@@ -131,19 +131,30 @@ function PortfolioEnquiry() {
   );
 }
 
-export default function Portfolio({ showFilters = false, limit }) {
+export default function Portfolio({
+  showFilters = false,
+  limit,
+  featuredProject,
+}) {
   const [activeCategory, setActiveCategory] = useState("All");
   const [activeKind, setActiveKind] = useState("All");
   const [selectedProject, setSelectedProject] = useState(null);
 
   const filteredProjects = useMemo(() => {
-    return projects.filter((project) => {
+    const orderedProjects = featuredProject
+      ? [
+          ...projects.filter((project) => project.title === featuredProject),
+          ...projects.filter((project) => project.title !== featuredProject),
+        ]
+      : projects;
+
+    return orderedProjects.filter((project) => {
       const kindMatches = activeKind === "All" || project.kind === activeKind;
       const categoryMatches =
         activeCategory === "All" || project.category === activeCategory;
       return kindMatches && categoryMatches;
     });
-  }, [activeCategory, activeKind]);
+  }, [activeCategory, activeKind, featuredProject]);
 
   const visibleProjects =
     limit === undefined ? filteredProjects : filteredProjects.slice(0, limit);

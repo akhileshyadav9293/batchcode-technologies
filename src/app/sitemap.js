@@ -2,8 +2,6 @@ import { siteData } from "@/data/siteData";
 
 export const dynamic = "force-static";
 
-const lastModified = "2026-12-15";
-
 const routes = [
   { path: "", changeFrequency: "weekly", priority: 1.0 },
   { path: "/services", changeFrequency: "monthly", priority: 0.9 },
@@ -20,6 +18,8 @@ const routes = [
 ];
 
 export default function sitemap() {
+  const lastModified = new Date();
+
   return routes.map(({ path, changeFrequency, priority }) => ({
     url: new URL(path, siteData.siteUrl).toString(),
     lastModified,

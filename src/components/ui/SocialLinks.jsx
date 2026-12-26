@@ -30,15 +30,6 @@ export default function SocialLinks() {
         },
       ]
       : []),
-    ...(isConfiguredLink(siteData.socialLinks.linkedin)
-      ? [
-        {
-          label: "LinkedIn",
-          href: siteData.socialLinks.linkedin.trim(),
-          Icon: Linkedin,
-        },
-      ]
-      : []),
     ...(isConfiguredLink(siteData.socialLinks.instagram)
       ? [
         {
@@ -57,6 +48,15 @@ export default function SocialLinks() {
         },
       ]
       : []),
+    ...(isConfiguredLink(siteData.socialLinks.linkedin)
+      ? [
+        {
+          label: "LinkedIn",
+          href: siteData.socialLinks.linkedin.trim(),
+          Icon: Linkedin,
+        },
+      ]
+      : [])
     ,
   ];
 
