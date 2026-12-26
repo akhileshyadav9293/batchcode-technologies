@@ -31,11 +31,11 @@ export default function BrandLogo({
       <Image
         src={
           useDarkLogo
-            ? "/assets/logo/BatchCodeTechnologiesLogo-dark.svg"
-            : "/assets/logo/BatchCodeTechnologiesLogo-light.svg"
+            ? "/assets/logo/updated-brand/BatchCodeTechnologiesLogo-dark.svg"
+            : "/assets/logo/updated-brand/BatchCodeTechnologiesLogo-light.svg"
         }
         alt="BatchCode Technologies logo"
-        width={Math.round((size * 971) / 313)}
+        width={Math.round((size * 1060) / 333)}
         height={size}
         priority={priority}
         fetchPriority={priority ? "high" : "auto"}

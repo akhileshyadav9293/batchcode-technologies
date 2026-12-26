@@ -27,7 +27,7 @@ export const metadata = {
   verification: {
     google: "3Cx1RB_eee-ze1f3ES72bJ12Mf0do-gZ2yDZwB3XKgk",
   },
-  icons: { icon: "/assets/logo/batchcode-favicon.ico" },
+  icons: { icon: "/assets/logo/updated-brand/favicon.svg" },
   title: {
     default: `${siteData.brand} | Web Development Company in Indore`,
     template: `%s | ${siteData.brand}`,
