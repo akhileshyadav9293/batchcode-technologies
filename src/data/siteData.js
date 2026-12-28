@@ -286,36 +286,45 @@ export const services = [
 
 export const projects = [
   {
-    category: 'Real Estate',
-    industry: 'Real Estate',
-    kind: 'concept',
-    projectLabel: 'Concept Project',
-    title: 'GuruKripa Real Estate',
+    category: 'Retails & E-commerce',
+    categoryLabel: 'Retail & E-commerce',
+    industry: 'Retail & hardware services',
+    kind: 'client',
+    projectLabel: 'Client Project',
+    title: 'Rudranshi Enterprises',
     description:
-      'A polished real-estate website demo for exploring residential, commercial, and land opportunities in Indore.',
-    type: 'Real estate website demo',
-    color: 'from-emerald-500/20 via-amber-500/10 to-lime-500/20',
-    initials: 'GK',
-    link: 'https://realestate.batchcodetechnologies.com/',
-    image:
-      '/assets/images/thumbnails/portfolio/gurukripa-real-estate-demo.webp',
-    imageAlt: 'GuruKripa Real Estate website demo homepage preview',
-  },
-  {
-    category: 'Fitness & Wellness',
-    industry: 'Fitness & Wellness',
-    kind: 'concept',
-    projectLabel: 'Concept Project',
-    title: 'FitGM',
-    description:
-      'A gym management platform for managing gym members, memberships, attendance, trainers, classes, equipment, and payments.',
-    type: 'Gym management platform',
-    color: 'from-lime-500/20 via-emerald-500/10 to-teal-500/20',
-    initials: 'FG',
-    link: 'https://gym-management-system.batchcodetechnologies.com/',
-    image: '/assets/images/thumbnails/portfolio/pulsefit-gym-dashboard.png',
+      'A hardware services website for laptop and desktop repair, CCTV cameras, and professional installation.',
+    type: 'Hardware services website',
+    color: 'from-sky-500/25 via-blue-500/10 to-indigo-500/20',
+    initials: 'RE',
+    link: 'https://www.rudranshienterprises.in/',
+    image: '/assets/images/thumbnails/portfolio/rudranshi-enterprises-website.png',
     imageAlt:
-      'FitGM gym management dashboard showing members, memberships, attendance, revenue, trainers, classes, and recent transactions',
+      'Rudranshi Enterprises website showing its laptop and desktop repair, CCTV sales and installation services, and local business information',
+    caseStudy: {
+      industry: 'Retail & hardware services',
+      overview:
+        'A hardware services website for laptop and desktop repair, CCTV cameras, and professional installation. The project screenshot presents Rudranshi Enterprises as local tech support in Silicon City, Rau.',
+      requirements: [
+        'Explain laptop and desktop repair, CCTV cameras, and professional installation on one business website.',
+        'Include Services, About, and Contact so visitors can move through the business without a long hunt.',
+        'Offer a direct enquiry path, including WhatsApp, next to the introduction.',
+      ],
+      challenges: [
+        'Repair, CCTV, and installation had to read as related services of one local company.',
+        'The next step had to stay visible, so an enquiry was not buried below the introduction.',
+      ],
+      solution:
+        'A service-led business website with a homepage that states the offer, navigation for Services, About, and Contact, and WhatsApp enquiry beside a path to explore services.',
+      features: [
+        'Homepage introducing laptop and desktop repair, CCTV cameras, and professional installation',
+        'Local positioning for Silicon City, Rau',
+        'Services, About, and Contact navigation',
+        'WhatsApp enquiry action',
+        'Explore Services path',
+        'A What we do section for everyday technology support',
+      ],
+    },
   },
   {
     category: 'Corporate Services',
@@ -332,6 +341,55 @@ export const projects = [
     image: '/assets/images/thumbnails/portfolio/coterie-portfolio-card.webp',
     imageAlt:
       'Coterie Systems corporate IT advisory and software development website preview',
+  },
+  {
+    category: 'Real Estate',
+    industry: 'Real Estate',
+    kind: 'concept',
+    projectLabel: 'Concept Project',
+    title: 'GuruKripa Real Estate',
+    description:
+      'A polished real-estate website demo for exploring residential, commercial, and land opportunities in Indore.',
+    type: 'Real estate website demo',
+    color: 'from-emerald-500/20 via-amber-500/10 to-lime-500/20',
+    initials: 'GK',
+    link: 'https://realestate.batchcodetechnologies.com/',
+    image:
+      '/assets/images/thumbnails/portfolio/gurukripa-real-estate-demo.webp',
+    imageAlt: 'GuruKripa Real Estate website demo homepage preview',
+  },
+
+  {
+    category: 'Property & Hospitality',
+    industry: 'PG & Hostel Management',
+    kind: 'concept',
+    projectLabel: 'Concept Project',
+    title: 'HPM',
+    description:
+      'A complete PG and hostel management dashboard for handling properties, rooms and beds, residents, bookings, billing, payments, staff, and daily operations.',
+    type: 'PG & hostel management platform',
+    color: 'from-violet-500/25 via-indigo-500/10 to-sky-500/20',
+    initials: 'HPM',
+    link: 'https://pg-hostel-management.batchcodetechnologies.com/',
+    image: '/assets/images/thumbnails/portfolio/hpm-hostel-management.png',
+    imageAlt:
+      'HPM PG and hostel management dashboard showing property operations and reporting',
+  },
+  {
+    category: 'Fitness & Wellness',
+    industry: 'Fitness & Wellness',
+    kind: 'concept',
+    projectLabel: 'Concept Project',
+    title: 'FitGM',
+    description:
+      'A gym management platform for managing gym members, memberships, attendance, trainers, classes, equipment, and payments.',
+    type: 'Gym management platform',
+    color: 'from-lime-500/20 via-emerald-500/10 to-teal-500/20',
+    initials: 'FG',
+    link: 'https://gym-management-system.batchcodetechnologies.com/',
+    image: '/assets/images/thumbnails/portfolio/pulsefit-gym-dashboard.png',
+    imageAlt:
+      'FitGM gym management dashboard showing members, memberships, attendance, revenue, trainers, classes, and recent transactions',
   },
   // {
   //   category: 'Food & Beverage',
@@ -446,47 +504,6 @@ export const projects = [
     image: '/assets/images/thumbnails/portfolio/carepath-patient-portal.png',
     imageAlt:
       'CarePath patient portal overview showing appointments, care team, medications, health records, and care checklist',
-  },
-  {
-    category: 'Retails & E-commerce',
-    categoryLabel: 'Retail & E-commerce',
-    industry: 'Retail & hardware services',
-    kind: 'client',
-    projectLabel: 'Client Project',
-    title: 'Rudranshi Enterprises',
-    description:
-      'A hardware services website for laptop and desktop repair, CCTV cameras, and professional installation.',
-    type: 'Hardware services website',
-    color: 'from-sky-500/25 via-blue-500/10 to-indigo-500/20',
-    initials: 'RE',
-    link: 'https://www.rudranshienterprises.in/',
-    image: '/assets/images/thumbnails/portfolio/rudranshi-enterprises-website.png',
-    imageAlt:
-      'Rudranshi Enterprises website showing its laptop and desktop repair, CCTV sales and installation services, and local business information',
-    caseStudy: {
-      industry: 'Retail & hardware services',
-      overview:
-        'A hardware services website for laptop and desktop repair, CCTV cameras, and professional installation. The project screenshot presents Rudranshi Enterprises as local tech support in Silicon City, Rau.',
-      requirements: [
-        'Explain laptop and desktop repair, CCTV cameras, and professional installation on one business website.',
-        'Include Services, About, and Contact so visitors can move through the business without a long hunt.',
-        'Offer a direct enquiry path, including WhatsApp, next to the introduction.',
-      ],
-      challenges: [
-        'Repair, CCTV, and installation had to read as related services of one local company.',
-        'The next step had to stay visible, so an enquiry was not buried below the introduction.',
-      ],
-      solution:
-        'A service-led business website with a homepage that states the offer, navigation for Services, About, and Contact, and WhatsApp enquiry beside a path to explore services.',
-      features: [
-        'Homepage introducing laptop and desktop repair, CCTV cameras, and professional installation',
-        'Local positioning for Silicon City, Rau',
-        'Services, About, and Contact navigation',
-        'WhatsApp enquiry action',
-        'Explore Services path',
-        'A What we do section for everyday technology support',
-      ],
-    },
   },
 ];
 
