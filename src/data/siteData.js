@@ -360,6 +360,22 @@ export const projects = [
   },
 
   {
+    category: 'Healthcare',
+    industry: 'Healthcare & Clinic Management',
+    kind: 'concept',
+    projectLabel: 'Concept Project',
+    title: 'CareIndia Clinic',
+    description:
+      'A clinic management workspace featuring role-based sign-in for admins, operators, receptionists, and accountants to manage daily clinic operations.',
+    type: 'Clinic management web application',
+    color: 'from-cyan-500/25 via-teal-500/15 to-slate-900/40',
+    initials: 'CI',
+    link: 'https://careindia-clinic.batchcodetechnologies.com/',
+    image: '/assets/images/thumbnails/portfolio/careindia-clinic-workspace.jpg',
+    imageAlt:
+      'CareIndia Clinic sign-in screen with Admin, Operator, Receptionist, and Accountant role-based workspace access',
+  },
+  {
     category: 'Property & Hospitality',
     industry: 'PG & Hostel Management',
     kind: 'concept',

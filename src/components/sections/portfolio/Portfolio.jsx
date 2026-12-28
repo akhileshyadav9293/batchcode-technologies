@@ -31,10 +31,16 @@ function projectNumber(project) {
 function ProjectCard({ project, onView }) {
   const industry = project.industry || project.category;
   const isClient = project.kind === "client";
+  const firstInCategory =
+    projects.find((item) => item.category === project.category)?.title ===
+    project.title;
+  const cardId = firstInCategory
+    ? `industry-${industrySlug(project.category)}`
+    : `project-${industrySlug(project.title)}`;
 
   return (
     <article
-      id={`industry-${industrySlug(project.category)}`}
+      id={cardId}
       className="project-card group flex h-full scroll-mt-28 flex-col rounded-[28px] border border-white/10 bg-white/[0.03] p-3 sm:p-4"
     >
       <ProjectVisual project={project} />
