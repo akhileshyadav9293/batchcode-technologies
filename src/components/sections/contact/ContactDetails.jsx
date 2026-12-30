@@ -1,4 +1,4 @@
-import { Globe2, Mail, MapPin, MessageCircle } from "lucide-react";
+import { Globe2, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { siteData } from "@/data/siteData";
 import Button from "@/components/ui/Button";
 import EmailCopyButton from "./EmailCopyButton";
@@ -43,11 +43,37 @@ export default function ContactDetails({ whatsapp, showAction = true }) {
           <MapPin className="mt-1 shrink-0 text-sky-300" size={18} />
           <div>
             <p className="text-xs text-slate-500">Location</p>
-            <p className="mt-1 text-sm text-white">
-              Indore, Madhya Pradesh, India
-            </p>
+            <div className="mt-1 space-y-2 text-sm text-white">
+              {siteData.locations.map(({ label, address }) => (
+                <p key={label}>{address}</p>
+              ))}
+            </div>
           </div>
         </div>
+        {siteData.phoneNumbers.map(({ label, number, numberSecond, display, displaySecond }) => (
+          <div className="flex gap-3" key={number}>
+            <Phone className="mt-1 shrink-0 text-sky-300" size={18} />
+            <div>
+              <p className="text-xs text-slate-500">{label}</p>
+              <div className="mt-1 space-y-1 flex gap-2.5">
+                <a
+                  className="block text-sm text-white hover:text-sky-300"
+                  href={`tel:+91${number}`}
+                >
+                  {display},
+                </a>
+                {numberSecond ? (
+                  <a
+                    className="block text-sm text-white hover:text-sky-300"
+                    href={`tel:+91${numberSecond}`}
+                  >
+                    {displaySecond}
+                  </a>
+                ) : null}
+              </div>
+            </div>
+          </div>
+        ))}
         <div className="flex gap-3">
           <Globe2 className="mt-1 shrink-0 text-sky-300" size={18} />
           <div>

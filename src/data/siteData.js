@@ -9,6 +9,22 @@ export const siteData = {
     { label: 'Support:', address: 'support@batchcodetechnologies.com' },
   ],
   location: 'Indore, Madhya Pradesh, India',
+  locations: [
+    { label: 'Indore', address: 'Indore, Madhya Pradesh, 453556,' },
+    {
+      label: 'Pune',
+      address: 'Little Earth, Mamurdi, Pimpri Chinchwad, Pune 412101',
+    },
+  ],
+  phoneNumbers: [
+    {
+      label: 'Phone',
+      number: '9203232291',
+      display: '+91 9203232291',
+      numberSecond: '8010105793',
+      displaySecond: '+91 8010105793',
+    },
+  ],
   socialLinks: {
     telegram: 'https://t.me/BatchCodeTechnologies',
     facebook: 'https://www.facebook.com/profile.php?id=61598023468916',
@@ -403,9 +419,9 @@ export const projects = [
     color: 'from-lime-500/20 via-emerald-500/10 to-teal-500/20',
     initials: 'FG',
     link: 'https://gym-management-system.batchcodetechnologies.com/',
-    image: '/assets/images/thumbnails/portfolio/pulsefit-gym-dashboard.png',
+    image: '/assets/images/thumbnails/portfolio/fitgm-admin-profile.png',
     imageAlt:
-      'FitGM gym management dashboard showing members, memberships, attendance, revenue, trainers, classes, and recent transactions',
+      'FitGM admin profile setup card with gym management name input',
   },
   // {
   //   category: 'Food & Beverage',

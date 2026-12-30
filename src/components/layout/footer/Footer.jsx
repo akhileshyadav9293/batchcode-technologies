@@ -4,6 +4,7 @@ import {
   Mail,
   MapPin,
   MessageCircle,
+  Phone,
   Linkedin,
 } from "lucide-react";
 import { siteData } from "@/data/siteData";
@@ -35,7 +36,7 @@ export default function Footer() {
             </Link>
             <p className="mt-4 text-sm leading-7 text-slate-400">
               Web development, e-commerce and custom software engineering from
-              Indore, India — working with growing businesses worldwide.
+              Pune, India — working with growing businesses worldwide.
             </p>
           </div>
 
@@ -117,8 +118,44 @@ export default function Footer() {
                   className="mt-0.5 shrink-0 text-sky-300"
                   aria-hidden="true"
                 />
-                <span>{siteData.location}</span>
+                <span className="space-y-1">
+                  {siteData.locations.map(({ label, address }) => (
+                    <span className="block" key={label}>
+                      {address}
+                    </span>
+                  ))}
+                </span>
               </li>
+              {siteData.phoneNumbers.map(({ number, display, numberSecond, displaySecond }) => (
+                <li key={number}>
+                  <div className="space-y-2">
+                    <a
+                      href={`tel:+91${number}`}
+                      className="inline-flex items-center gap-2.5 transition hover:text-sky-300"
+                    >
+                      <Phone
+                        size={16}
+                        className="shrink-0 text-sky-300"
+                        aria-hidden="true"
+                      />
+                      <span>{display}</span>
+                    </a>
+                    {numberSecond ? (
+                      <a
+                        href={`tel:+91${numberSecond}`}
+                        className="inline-flex items-center gap-2.5 transition hover:text-sky-300"
+                      >
+                        <Phone
+                          size={16}
+                          className="shrink-0 text-sky-300 invisible"
+                          aria-hidden="true"
+                        />
+                        <span>{displaySecond}</span>
+                      </a>
+                    ) : null}
+                  </div>
+                </li>
+              ))}
               <li>
                 <a
                   href={whatsappHref}
