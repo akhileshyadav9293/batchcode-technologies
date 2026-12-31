@@ -4,18 +4,86 @@ import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import Button from "@/components/ui/Button";
 
+const SPARKLE_COLORS = ["#fff7d6", "#fbbf24", "#ffffff", "#f59e0b"];
+const FIREWORKS = [
+  { x: "9%", rise: "76px", delay: "0s", cycle: "3.8s", color: "#fbbf24", radius: 30 },
+  { x: "27%", rise: "58px", delay: "1.15s", cycle: "4.3s", color: "#fb7185", radius: 24 },
+  { x: "48%", rise: "82px", delay: "0.4s", cycle: "3.6s", color: "#38bdf8", radius: 32 },
+  { x: "69%", rise: "64px", delay: "1.85s", cycle: "4.5s", color: "#fb923c", radius: 26 },
+  { x: "86%", rise: "74px", delay: "2.55s", cycle: "4s", color: "#c084fc", radius: 24 },
+];
+const FIREWORK_SPARKS = 12;
+
+function fireworkSpark(index, radius) {
+  const angle = (Math.PI * 2 * index) / FIREWORK_SPARKS - Math.PI / 2;
+  const distance = index % 2 === 0 ? radius : radius * 0.58;
+  return {
+    "--dx": `${Math.round(Math.cos(angle) * distance)}px`,
+    "--dy": `${Math.round(Math.sin(angle) * distance)}px`,
+  };
+}
+
 export default function FestivalBanner({ festival, children }) {
   const isChristmas = festival.name === "Christmas";
+  const isNewYear = festival.name === "New Year";
 
   return (
     <motion.div
-      className={`festival-banner ${isChristmas ? "festival-banner-christmas" : ""}`}
+      className={`festival-banner ${isChristmas ? "festival-banner-christmas" : ""} ${isNewYear ? "festival-banner-new-year" : ""}`}
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
       style={{ "--festival-accent": festival.accent }}
     >
       <span className="festival-banner-glow" aria-hidden="true" />
+      {isNewYear ? (
+        <div className="festival-banner-sparkles" aria-hidden="true">
+          {Array.from({ length: 22 }, (_, index) => {
+            const falling = index < 14;
+            return (
+              <span
+                key={index}
+                className={falling ? "festival-banner-sparkle" : "festival-banner-sparkle festival-banner-sparkle-twinkle"}
+                style={{
+                  "--spark-x": `${((index * 17) % 94) + 2}%`,
+                  "--spark-y": falling ? "-14%" : `${10 + ((index * 23) % 68)}%`,
+                  "--spark-size": `${6 + (index % 4) * 2}px`,
+                  "--spark-delay": `${-((index * 0.37) % 4.4)}s`,
+                  "--spark-duration": `${2.5 + (index % 5) * 0.42}s`,
+                  "--spark-color": SPARKLE_COLORS[index % SPARKLE_COLORS.length],
+                }}
+              />
+            );
+          })}
+        </div>
+      ) : null}
+      {isNewYear ? (
+        <div className="festival-fireworks" aria-hidden="true">
+          {FIREWORKS.map((burst) => (
+            <span
+              key={burst.x}
+              className="festival-firework"
+              style={{
+                "--fw-x": burst.x,
+                "--fw-rise": burst.rise,
+                "--fw-delay": burst.delay,
+                "--fw-cycle": burst.cycle,
+                "--fw-color": burst.color,
+              }}
+            >
+              <i className="festival-firework-rocket" />
+              <i className="festival-firework-flash" />
+              {Array.from({ length: FIREWORK_SPARKS }, (_, index) => (
+                <i
+                  key={index}
+                  className="festival-firework-spark"
+                  style={fireworkSpark(index, burst.radius)}
+                />
+              ))}
+            </span>
+          ))}
+        </div>
+      ) : null}
       {isChristmas ? (
         <div className="festival-banner-snow" aria-hidden="true">
           {Array.from({ length: 14 }, (_, index) => (
