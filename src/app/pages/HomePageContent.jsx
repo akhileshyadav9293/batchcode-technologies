@@ -10,10 +10,10 @@ export default function HomePageContent() {
     <main id="main-content">
       <Hero />
       <Services />
-      <About />
       <Portfolio limit={6} featuredProject="Rudranshi Enterprises" />
       <Testimonials />
       <Process />
+      <About />
     </main>
   );
 }

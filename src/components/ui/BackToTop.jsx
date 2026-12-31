@@ -18,7 +18,7 @@ export default function BackToTop() {
 
   return (
     <button
-      className="fixed bottom-6 right-6 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-brand-panel/90 text-sky-300 shadow-lg shadow-black/30 backdrop-blur transition hover:-translate-y-1 hover:border-sky-300/50 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+      className="cursor-pointer fixed bottom-6 right-6 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-brand-panel/90 text-sky-300 shadow-lg shadow-black/30 backdrop-blur transition hover:-translate-y-1 hover:border-sky-300/50 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
       type="button"
       aria-label="Back to top"
       title="Back to top"
